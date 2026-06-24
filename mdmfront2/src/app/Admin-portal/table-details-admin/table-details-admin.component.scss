@@ -1,0 +1,596 @@
+// .table-details-container {
+//   background: #f3faff;
+//   border-radius: 12px;
+//   padding: 10px;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 1rem;
+//   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+//   position: relative;
+//   z-index: 100;
+//   margin: auto;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   width: 91%;
+//   border: 1px solid #bdd1e0;
+//   margin-top: 10px;
+
+//   .table-header {
+//     display: flex;
+//     flex-direction: column;
+//     gap: 1rem;
+//     position: relative;
+//     z-index: 2;
+
+//     @media (min-width: 900px) {
+//         flex-direction: row;
+//         align-items: center;
+//         justify-content: space-between;
+//         border: 1px;
+//         padding: 10px;
+//         margin: auto;
+//         width: -webkit-fill-available;
+//     }
+
+//     .stats {
+//       display: flex;
+//       align-items: center;
+//       gap: 2rem;
+
+//       .stat-box {
+//         background: #e3f2fd;
+//         padding: 1rem 1.25rem;
+//         border-radius: 12px;
+//         text-align: center;
+
+//         .stat-number {
+//           font-size: 1.75rem;
+//           font-weight: 700;
+//           color: #007bff;
+//         }
+
+//         .stat-label {
+//           font-size: 0.9rem;
+//           color: #555;
+//         }
+//       }
+
+//       .stat-info {
+//         display: flex;
+//         gap: 1.5rem;
+
+//         .info-item {
+//           display: flex;
+//           align-items: center;
+//           gap: 0.5rem;
+
+//           .label {
+//             font-size: 0.9rem;
+//             font-weight: 500;
+//             color: #333;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//     /* Actions: search, filters, view toggle */
+// .actions {
+//   display: flex;
+//   align-items: center;
+//   gap: 12px;
+// }
+
+// .search-box {
+//   position: relative;
+// }
+
+// .search-box input {
+//   padding: 6px 28px 6px 10px;
+//   border-radius: 6px;
+//   border: 1px solid #d1d5db;
+//   font-size: 13px;
+//   min-width: 200px;
+// }
+
+// .search-box .icon {
+//   position: absolute;
+//   right: 8px;
+//   top: 50%;
+//   transform: translateY(-50%);
+//   font-size: 14px;
+//   color: #9ca3af;
+// }
+
+// .btn {
+//   border-radius: 6px;
+//   border: 1px solid #d1d5db;
+//   // background: #ffffff;
+//   padding: 6px 12px;
+//   font-size: 13px;
+//   cursor: pointer;
+// }
+
+// .btn.light {
+//   background: #ffffff;
+// }
+
+// .btn.light-outline {
+//   background: #ffffff;
+//   border: 1px solid #d1d5db;
+//   border-radius: 6px;
+//   padding: 6px 10px;
+//   font-size: 12px;
+//   cursor: pointer;
+// }
+
+// .btn.active {
+//   background: #1d4ed8;
+//   color: #ffffff;
+//   border-color: #1d4ed8;
+// }
+
+// .view-toggle {
+//   display: flex;
+//   gap: 4px;
+// }
+
+//   .table-wrapper {
+//     overflow-x: auto;
+//     border-radius: 10px;
+//     background: #fff;
+//     position: relative;
+//     z-index: 2;
+//     width:-webkit-fill-available;;
+//     table {
+//       width: 100%;
+//       border-collapse: collapse;
+//       font-size: 0.95rem;
+
+//       th,
+//       td {
+//         padding: 0.75rem 1rem;
+//         border: 1px solid #e5e9f0;
+//         text-align: left;
+//         vertical-align: middle;
+//       }
+
+//       th {
+//         background: #f3f6fa;
+//         font-weight: 600;
+//         color: #333;
+//       }
+
+//       .db-name {
+//         display: flex;
+//         align-items: center;
+//         gap: 0.4rem;
+//       }
+
+//       .desc {
+//         color: #3366cc;
+//       }
+
+//       .small-text {
+//         font-size: 0.8rem;
+//         color: #777;
+//         margin: 0.25rem 0;
+//       }
+//     }
+//   }
+// }
+
+// =======================================================
+// 1. THEME MAPPING (Linking SCSS to Global CSS Variables)
+// =======================================================
+$primary-blue: var(--brand-blue);  
+$text-blue: var(--brand-blue);     
+$bg-app: var(--bg-main);
+$white: var(--bg-card);      
+$border-color: var(--border-color);
+$text-dark: var(--text-primary);
+$text-medium: var(--text-primary);
+$text-light: var(--text-secondary);
+
+// Status Colors from styles.scss
+$success-bg: var(--stat-success-bg); 
+$success-text: var(--stat-success-text);
+$danger-bg: var(--stat-danger-bg); 
+$danger-text: var(--stat-danger-text);
+
+/* =======================================================
+   THEME VARIABLES MAPPING
+   ======================================================= */
+:host {
+  display: block;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.table-details-container {
+  display: flex;
+  flex-direction: column;
+  width: 96%;
+  margin: 0 auto 20px auto;
+  position: relative;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+/* =======================================================
+   1. STICKY CONTROLS HEADER
+   ======================================================= */
+.table-header {
+  //position: sticky;
+  //top: 0;
+  z-index: 1000;
+  background-color: var(--bg-card); 
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  margin-bottom: 15px;
+}
+
+.header-left { display: flex; align-items: center; gap: 20px; }
+
+.stat-box {
+  display: flex; align-items: baseline; gap: 8px;
+  padding-right: 20px; border-right: 1px solid var(--border-color);
+  .stat-number { font-size: 24px; font-weight: 700; color: var(--brand-blue); }
+  .stat-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; }
+}
+
+.context-info {
+  display: flex; gap: 15px;
+  .info-item {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-primary);
+    .badge {
+      padding: 3px 8px; border-radius: 4px; font-size: 11px;
+      &.blue { background: rgba(0, 83, 179, 0.1); color: var(--brand-blue); }
+      &.gray { background: var(--bg-tab-track); color: var(--text-secondary); }
+    }
+  }
+}
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.search-box {
+  position: relative;
+  input {
+    padding: 8px 12px 8px 32px; border-radius: 6px; border: 1px solid var(--border-color);
+    font-size: 13px; width: 220px; background: var(--bg-input); color: var(--text-primary);
+    &:focus { outline: none; border-color: var(--brand-blue); }
+  }
+  .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 14px; }
+}
+
+.btn-outline, .btn-select {
+  padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border-color);
+  background: var(--bg-card); font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  &:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+}
+
+.view-toggles {
+  display: flex; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden;
+  button {
+    padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; background: var(--bg-card); border: none; color: var(--text-secondary); border-right: 1px solid var(--border-color);
+    &:last-child { border-right: none; }
+    &.active { background-color: var(--brand-blue); color: #fff; }
+  }
+}
+
+/* =======================================================
+   2. ENTERPRISE DATA GRID (Figma Match)
+   ======================================================= */
+/* =======================================================
+   2. ENTERPRISE DATA GRID (Perfect Fit & Scroll)
+   ======================================================= */
+.table-scroll-area {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  
+  /* 🟢 FIX 1: Make the table container scrollable internally */
+  max-height: calc(100vh - 240px); /* Adjusts to fit screen */
+  overflow-y: auto;  /* Vertical scroll enabled */
+  overflow-x: hidden; /* Horizontal scroll disabled */
+  
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+
+  /* 🟢 FIX 2: Hide Scrollbars completely (Chrome, Safari, Firefox, Edge) */
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.enterprise-table {
+  width: 100%;
+  table-layout: fixed; /* 🟢 FIX 3: Forces columns to fit inside the screen */
+  border-collapse: collapse; /* 🟢 FIX 4: Connects all lines seamlessly without breaks */
+
+  /* Set strict column widths to equal 100% */
+  thead th:nth-child(1) { width: 10%; } /* DB */
+  thead th:nth-child(2) { width: 5%;  } /* Schema */
+  thead th:nth-child(3) { width: 15%; } /* Table Name */
+  thead th:nth-child(4) { width: 15%; } /* Description */
+  thead th:nth-child(5) { width: 10%; } /* Remarks */
+  thead th:nth-child(6) { width: 15%; } /* Updated */
+  thead th:nth-child(7) { width: 10%; } /* Sync */
+  thead th:nth-child(8) { width: 10%;  } /* Action */
+
+  thead th {
+    position: sticky;
+    top: 0; /* 🟢 FIX 5: Sticks perfectly to the top of the table area, ZERO gap */
+    z-index: 100;
+    
+    background-color: var(--bg-table-header);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 12px 10px;
+    text-align: left;
+    
+    /* Simulate bottom border for sticky headers */
+    box-shadow: inset 0 -2px 0 var(--border-color);
+  }
+
+  tbody tr {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.15s;
+
+      &:hover td { background-color: var(--bg-row-hover); }
+      &.row-alert td { background-color: var(--danger-bg) !important; color: var(--danger-text) !important; }
+
+      /* 🟢 NEW: Rounded Floating Status Flag (Pill) */
+      td:first-child {
+        position: relative;
+        padding-left: 24px; /* Make space so text doesn't hit the flag */
+        
+        &::before {
+          content: '';
+          position: absolute;
+          left: 6px;           /* Float slightly off the left wall */
+          top: 50%;
+          transform: translateY(-50%); /* Perfectly center vertically */
+          width: 6px;          /* Thickness of the pill */
+          height: 28px;        /* Height of the pill */
+          border-radius: 6px;  /* Fully rounded corners */
+          background-color: var(--success-text, #16a34a); /* Default Green */
+        }
+      }
+
+      /* Change flag to Red if the row is Not Synced */
+      &.row-alert td:first-child::before,
+      &.not-synced td:first-child::before,
+      &.row-notsynced td:first-child::before {
+        background-color: var(--danger-text, #dc2626); /* Red */
+      }
+    }
+
+  tbody td {
+    padding: 12px 10px;
+    font-size: 13px;
+    color: var(--text-primary);
+    vertical-align: middle;
+    
+    /* 🟢 FIX 7: Prevents text from pushing table off-screen */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* --- TEXT TRUNCATION & WRAPPING --- */
+.fw-bold { font-weight: 600; }
+.text-muted { color: var(--text-secondary) !important; }
+
+/* Cell Specifics */
+.cell-db {
+  display: flex; align-items: center; gap: 8px;
+  .icon { flex-shrink: 0; font-size: 14px; }
+  .truncate-text { overflow: hidden; text-overflow: ellipsis; }
+}
+
+.badge-schema {
+  background: var(--bg-tab-track);
+  color: var(--text-primary);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  text-transform: lowercase;
+}
+
+/* Multi-line Description/Remarks */
+.desc-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Allows 2 lines before truncating with ... */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+  font-size: 12px;
+  white-space: normal; /* Override nowrap for descriptions */
+}
+
+.description-cell {
+  position: relative;
+  white-space: normal !important;
+  .desc-wrapper {
+    padding-right: 25px; /* Room for pencil */
+  }
+  .edit-icon {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--brand-blue); cursor: pointer;
+    font-size: 14px; opacity: 0; transition: opacity 0.2s;
+  }
+  &:hover .edit-icon { opacity: 1; }
+}
+
+.cell-date {
+  .date-main { font-size: 12px; color: var(--text-primary); }
+  .date-sub { font-size: 11px; color: var(--text-secondary); }
+}
+
+/* Clean MDM Sync Column */
+.sync-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  .text-danger { color: var(--stat-danger-text); font-weight: 600; }
+
+  .btn-refresh-sync {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--stat-success-text); /* Green icon */
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s;
+    flex-shrink: 0;
+
+    &:hover { background: var(--stat-success-bg); border-color: var(--stat-success-text); }
+  }
+}
+
+.btn-view-table {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+  transition: all 0.2s;
+
+  &:hover { border-color: var(--brand-blue); color: var(--brand-blue); background: var(--bg-input); }
+}
+
+/* states */
+.loading-state, .empty-state { text-align: center; padding: 40px; color: var(--text-secondary); font-style: italic; }
+.spinner { border: 3px solid rgba(0,0,0,0.1); border-top: 3px solid var(--brand-blue); border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 0 auto 10px; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+
+/* =======================================================
+   3. LIVE CONSOLE DRAWER (DevTools Style)
+   ======================================================= */
+.dev-console-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 350px; /* Height of the console */
+  background-color: #0F172A; /* Deep Navy/Black */
+  border-top: 2px solid #334155;
+  z-index: 9999; /* Stay on top of everything */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -10px 25px rgba(0,0,0,0.3);
+  
+  /* Sliding Animation */
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.open {
+    transform: translateY(0);
+  }
+
+  .console-header {
+    background-color: #1E293B;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000;
+
+    .console-title {
+      color: #CBD5E1;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .console-actions {
+      display: flex;
+      gap: 10px;
+
+      button {
+        background: transparent;
+        border: 1px solid #475569;
+        color: #94A3B8;
+        border-radius: 4px;
+        padding: 4px 12px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #334155;
+          color: #F8FAFC;
+        }
+      }
+    }
+  }
+
+  .console-body {
+    flex: 1;
+    padding: 15px 20px;
+    overflow-y: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+
+    /* Custom Scrollbar for dark theme */
+    &::-webkit-scrollbar { width: 8px; }
+    &::-webkit-scrollbar-track { background: #0F172A; }
+    &::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+    .log-line {
+      margin-bottom: 4px;
+      word-wrap: break-word;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding-bottom: 2px;
+    }
+
+    .log-time { color: #64748B; margin-right: 10px; }
+    .log-info { color: #E2E8F0; }
+    .log-error { color: #FCA5A5; font-weight: bold; }
+  }
+}
+/* =======================================================
+   4. CARD VIEW
+   ======================================================= */
+.cards-wrapper { margin-top: 10px; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.table-card {
+  background: var(--bg-card); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 12px;
+  position: relative; overflow: hidden;
+  
+  /* Status line on the left side of the card */
+  &.card-synced { box-shadow: inset 4px 0 0 0 var(--stat-success-text), 0 1px 3px rgba(0,0,0,0.1); }
+  &.card-notsynced { box-shadow: inset 4px 0 0 0 var(--stat-danger-text), 0 1px 3px rgba(0,0,0,0.1); }
+
+  .card-header { border-bottom: 1px solid var(--border-color); padding-bottom: 10px; .table-title { font-weight: 700; color: var(--brand-blue); font-size: 15px; } .table-subtitle { font-size: 12px; color: var(--text-secondary); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } }
+  .card-row { display: flex; justify-content: space-between; font-size: 13px; .label { color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 10px; } .value { color: var(--text-primary); font-weight: 600; } }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px dashed var(--border-color); }
+  .sync-status-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; &.success { background: var(--stat-success-bg); color: var(--stat-success-text); } &.danger { background: var(--stat-danger-bg); color: var(--stat-danger-text); } }
+  .action-buttons { display: flex; gap: 8px; .btn-icon { background: none; border: none; font-size: 14px; color: var(--text-secondary); cursor: pointer; &:hover { color: var(--brand-blue); } } }
+}

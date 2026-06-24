@@ -1,0 +1,661 @@
+<div class="popup-overlay">
+  <div class="popup-dialog" [formGroup]="tableForm">
+    
+    <!-- HEADER -->
+    <div class="popup-header">
+      <div class="popup-title">
+        <svg width="20" height="20"><!-- Icon --></svg>
+        <h2>Add New Table</h2>
+      </div>
+      <button class="popup-close" aria-label="Close" (click)="close()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M12 4L4 12" stroke="#050C13" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M4 4L12 12" stroke="#050C13" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <p class="popup-description">
+      Create a new master table with column definitions and constraints.
+    </p>
+
+    <!-- BODY -->
+    <div class="popup-body">
+
+      <!-- Database & Schema -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="database">Database *</label>
+          <select id="database" formControlName="database">
+            <option value="" disabled selected>{{ isDbLoading ? 'Loading...' : 'Select database' }}</option>
+            <option *ngFor="let db of databases" [value]="db">{{ db }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="schema">Schema *</label>
+          <input type="text" id="schema" formControlName="schema" />
+        </div>
+      </div>
+
+      <!-- Table Name & Description -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tableName">Table Name *</label>
+          <input type="text" id="tableName" formControlName="tableName" placeholder="e.g., Customers" />
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" formControlName="description" placeholder="Describe the purpose..."></textarea>
+        </div>
+      </div>
+
+      <!-- Columns Section -->
+      <div class="columns-section">
+        <div class="columns-header">
+          <span class="columns-title">Columns</span>
+          <button class="btn-primary add-column-btn" (click)="addColumn()">
+            <svg width="16" height="16"><!-- Plus Icon --></svg> Add Column
+          </button>
+        </div>
+        
+        <div class="columns-table-container" formArrayName="columns">
+          <table class="columns-table">
+            <thead>
+              <tr>
+                <th>Column Name *</th>
+                <th>Data Type *</th>
+                <th>Length</th>
+                <th>Nullable</th>
+                <th>PK</th>
+                <th>FK</th>
+                <th>Default</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Loop over FormArray Controls -->
+              <tr *ngFor="let col of columns.controls; let i = index" [formGroupName]="i">
+                <td><input formControlName="name" /></td>
+                <td>
+                  <select formControlName="type">
+                    <option *ngFor="let type of dataTypes">{{ type }}</option>
+                  </select>
+                </td>
+                <td><input formControlName="length" placeholder="-" /></td>
+                <td><input type="checkbox" formControlName="nullable" /></td>
+                <td><input type="checkbox" formControlName="pk" /></td>
+                <td><input type="checkbox" formControlName="fk" /></td>
+                <td><input formControlName="default" placeholder="-" /></td>
+                <td>
+                  <button class="btn-icon" (click)="removeColumn(i)" [disabled]="columns.length <= 1">
+                    🗑
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div *ngIf="errorMessage" style="color: red; margin-top: 15px;">{{ errorMessage }}</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="popup-footer">
+      <button class.bind="btn-cancel" (click)="close()" [disabled]="isLoading">Cancel</button>
+      <button class="btn-primary" (click)="save()" [disabled]="tableForm.invalid || isLoading">
+        <span *ngIf="!isLoading">
+          <svg width="16" height="16"><!-- DB Icon --></svg>
+          Add Table
+        </span>
+        <span *ngIf="isLoading">Saving...</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- <div class="popup-overlay">
+  <div class="popup-dialog">
+ 
+    <div class="popup-header">
+      <div class="popup-title">
+        <svg width="20" height="20"></svg>
+        <h2>Add New Table</h2>
+      </div>
+      <button class="popup-close" aria-label="Close" (click)="close()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M12 4L4 12" stroke="#050C13" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M4 4L12 12" stroke="#050C13" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+   
+    <p class="popup-description">
+      Create a new master table with column definitions and constraints
+    </p>
+
+    
+    <div class="popup-body">
+
+ 
+      <div class="form-row">
+        <div class="form-group">
+          <label>Database *</label>
+          
+          <select [(ngModel)]="database" name="database">
+            <option value="">Select database</option>
+            <option *ngFor="let db of databases" [value]="db">{{ db }}</option>
+          </select>
+
+        <div class="form-group">
+          <label>Schema *</label>
+          <input type="text" [(ngModel)]="schema" />
+        </div>
+      </div>
+
+
+     
+      <div class="form-group">
+        <label>Table Name *</label>
+        <input type="text" placeholder="e.g., Customers, Products" />
+      </div>
+
+   
+      <div class="form-group">
+        <label>Description</label>
+        <textarea placeholder="Describe the purpose of this table"></textarea>
+      </div>
+
+      
+      <div class="columns-section">
+        <div class="columns-header">
+          <span class="columns-title">Columns</span>
+          <button class="btn-primary add-column-btn" >
+            <svg width="16" height="16"></svg>
+            Add Column
+          </button>
+        </div>
+
+        
+ 
+        <div class="columns-table-container">
+          <table class="columns-table">
+            <thead>
+              <tr>
+                <th>Column Name *</th>
+                <th>Data Type *</th>
+                <th>Length</th>
+                <th>Nullable</th>
+                <th>PK</th>
+                <th>FK</th>
+                <th>Default</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let col of columns; let i = index">
+                <td><input [(ngModel)]="col.name" /></td>
+                <td>
+                  <select [(ngModel)]="col.type">
+                    <option *ngFor="let type of dataTypes">{{ type }}</option>
+                  </select>
+                </td>
+                <td><input [(ngModel)]="col.length" placeholder="-" /></td>
+                <td><input type="checkbox" [(ngModel)]="col.nullable" /></td>
+                <td><input type="checkbox" [(ngModel)]="col.pk" /></td>
+                <td><input type="checkbox" [(ngModel)]="col.fk" /></td>
+                <td><input [(ngModel)]="col.default" placeholder="Default" /></td>
+                <td><button class="btn-icon" (click)="removeColumn(i)">🗑</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+
+   
+        <div class="primary-key">
+          <svg width="16" height="16"></svg>
+          <span>Primary Key: ID</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-footer">
+      <button class="btn-cancel">Cancel</button>
+      <button class="btn-primary">
+        <svg width="16" height="16"></svg>
+        Add Table
+      </button>
+    </div>
+  </div>
+</div> -->
+<!-- <div class="primitive-div_57-1648">
+  <div class="dialogheader_57-1649">
+    <div class="primitive-h2_57-1650">
+      <div class="icon_57-1651">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M10 6.66667C14.1421 6.66667 17.5 5.54738 17.5 4.16667C17.5 2.78596 14.1421 1.66667 10 1.66667C5.85786 1.66667 2.5 2.78596 2.5 4.16667C2.5 5.54738 5.85786 6.66667 10 6.66667Z"
+            stroke="#0053B3"
+            stroke-width="1.66667"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M2.5 4.16667V15.8333C2.5 16.4964 3.29018 17.1323 4.6967 17.6011C6.10322 18.0699 8.01088 18.3333 10 18.3333C11.9891 18.3333 13.8968 18.0699 15.3033 17.6011C16.7098 17.1323 17.5 16.4964 17.5 15.8333V4.16667"
+            stroke="#0053B3"
+            stroke-width="1.66667"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M2.5 10C2.5 10.663 3.29018 11.2989 4.6967 11.7678C6.10322 12.2366 8.01088 12.5 10 12.5C11.9891 12.5 13.8968 12.2366 15.3033 11.7678C16.7098 11.2989 17.5 10.663 17.5 10"
+            stroke="#0053B3"
+            stroke-width="1.66667"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <span class="text-add-new-table_57-1655">Add New Table</span>
+    </div>
+    <div class="primitive-p_57-1656">
+      <span
+        class="text-create-a-new-master-table-with-column-definitions-_57-1657"
+        >Create a new master table with column definitions and constraints</span
+      >
+    </div>
+  </div>
+  <div class="addtabledialog_57-1658">
+    <div class="container_57-1659">
+      <div class="container_57-1660">
+        <div class="container_57-1661">
+          <div class="primitive-label_57-1662">
+            <span class="text-database--_57-1663">Database *</span>
+          </div>
+          <div class="primitive-button_57-1664">
+            <div class="primitive-span_57-1665">
+              <span class="text-select-database_57-1666">Select database</span>
+            </div>
+            <div class="icon_57-1667">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g opacity="0.5">
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="#536B85"
+                    stroke-width="1.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="container_57-1669">
+          <div class="primitive-label_57-1670">
+            <span class="text-schema--_57-1671">Schema *</span>
+          </div>
+          <div class="input_57-1672">
+            <span class="text-dbo_57-1673">dbo</span>
+          </div>
+        </div>
+      </div>
+      <div class="container_57-1674">
+        <div class="primitive-label_57-1675">
+          <span class="text-table-name--_57-1676">Table Name *</span>
+        </div>
+        <div class="input_57-1677">
+          <span class="text-e-g---customers--products_57-1678"
+            >e.g., Customers, Products</span
+          >
+        </div>
+      </div>
+      <div class="container_57-1679">
+        <div class="primitive-label_57-1680">
+          <span class="text-description_57-1681">Description</span>
+        </div>
+        <div class="textarea_57-1682">
+          <span class="text-describe-the-purpose-of-this-table_57-1683"
+            >Describe the purpose of this table</span
+          >
+        </div>
+      </div>
+      <div class="container_57-1684">
+        <div class="container_57-1685">
+          <div class="primitive-label_57-1686">
+            <span class="text-columns_57-1687">Columns</span>
+          </div>
+          <div class="button_57-1688">
+            <div class="icon_57-1689">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M3.3335 8H12.6668"
+                  stroke="#F3FAFF"
+                  stroke-width="1.33333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M8 3.33331V12.6666"
+                  stroke="#F3FAFF"
+                  stroke-width="1.33333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="text-add-column_57-1692">Add Column</span>
+          </div>
+        </div>
+        <div class="container_57-1693">
+          <div class="table_57-1694">
+            <div class="table_57-1695">
+              <div class="tableheader_57-1696">
+                <div class="tablerow_57-1697">
+                  <div class="tablehead_57-1698">
+                    <span class="text-column-name--_57-1699"
+                      >Column Name *</span
+                    >
+                  </div>
+                  <div class="tablehead_57-1700">
+                    <span class="text-data-type--_57-1701">Data Type *</span>
+                  </div>
+                  <div class="tablehead_57-1702">
+                    <span class="text-length_57-1703">Length</span>
+                  </div>
+                  <div class="tablehead_57-1704">
+                    <span class="text-nullable_57-1705">Nullable</span>
+                  </div>
+                  <div class="tablehead_57-1706">
+                    <span class="text-pk_57-1707">PK</span>
+                  </div>
+                  <div class="tablehead_57-1708">
+                    <span class="text-fk_57-1709">FK</span>
+                  </div>
+                  <div class="tablehead_57-1710">
+                    <span class="text-default_57-1711">Default</span>
+                  </div>
+                  <div class="tablehead_57-1712">
+                    <span class="text-actions_57-1713">Actions</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tablebody_57-1714">
+                <div class="tablerow_57-1715">
+                  <div class="tablecell_57-1716">
+                    <div class="input_57-1717">
+                      <span class="text-id_57-1718">ID</span>
+                    </div>
+                  </div>
+                  <div class="tablecell_57-1719">
+                    <div class="primitive-button_57-1720">
+                      <div class="primitive-span_57-1721">
+                        <span class="text-int_57-1722">INT</span>
+                      </div>
+                      <div class="icon_57-1723">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <g opacity="0.5">
+                            <path
+                              d="M4 6L8 10L12 6"
+                              stroke="#536B85"
+                              stroke-width="1.33333"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </g>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tablecell_57-1725">
+                    <div class="addtabledialog_57-1726">
+                      <span class="text--_57-1727">-</span>
+                    </div>
+                  </div>
+                  <div class="tablecell_57-1728">
+                    <div class="primitive-button_57-1729"></div>
+                  </div>
+                  <div class="tablecell_57-1730">
+                    <div class="primitive-button_57-1731">
+                      <div class="primitive-span_57-1732">
+                        <div class="icon_57-1733">
+                          <img
+                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAQSURBVHgBAQUA+v8AAAAAAAAFAAFkeJU4AAAAAElFTkSuQmCC"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="tablecell_57-1735">
+                    <div class="primitive-button_57-1736"></div>
+                  </div>
+                  <div class="tablecell_57-1737">
+                    <div class="input_57-1738">
+                      <span class="text-default_57-1739">Default</span>
+                    </div>
+                  </div>
+                  <div class="tablecell_57-1740">
+                    <div class="button_57-1741">
+                      <div class="icon_57-1742">
+                        <img
+                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAQSURBVHgBAQUA+v8AAAAAAAAFAAFkeJU4AAAAAElFTkSuQmCC"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slotclone_57-1748">
+              <div class="selectitemtext_57-1749">
+                <span class="text-varchar_57-1750">VARCHAR</span>
+              </div>
+              <div class="selectitemtext_57-1751">
+                <span class="text-char_57-1752">CHAR</span>
+              </div>
+              <div class="selectitemtext_57-1753">
+                <span class="text-text_57-1754">TEXT</span>
+              </div>
+              <div class="selectitemtext_57-1755">
+                <span class="text-int_57-1756">INT</span>
+              </div>
+              <div class="selectitemtext_57-1757">
+                <span class="text-bigint_57-1758">BIGINT</span>
+              </div>
+              <div class="selectitemtext_57-1759">
+                <span class="text-smallint_57-1760">SMALLINT</span>
+              </div>
+              <div class="selectitemtext_57-1761">
+                <span class="text-decimal_57-1762">DECIMAL</span>
+              </div>
+              <div class="selectitemtext_57-1763">
+                <span class="text-numeric_57-1764">NUMERIC</span>
+              </div>
+              <div class="selectitemtext_57-1765">
+                <span class="text-float_57-1766">FLOAT</span>
+              </div>
+              <div class="selectitemtext_57-1767">
+                <span class="text-double_57-1768">DOUBLE</span>
+              </div>
+              <div class="selectitemtext_57-1769">
+                <span class="text-date_57-1770">DATE</span>
+              </div>
+              <div class="selectitemtext_57-1771">
+                <span class="text-datetime_57-1772">DATETIME</span>
+              </div>
+              <div class="selectitemtext_57-1773">
+                <span class="text-timestamp_57-1774">TIMESTAMP</span>
+              </div>
+              <div class="selectitemtext_57-1775">
+                <span class="text-time_57-1776">TIME</span>
+              </div>
+              <div class="selectitemtext_57-1777">
+                <span class="text-boolean_57-1778">BOOLEAN</span>
+              </div>
+              <div class="selectitemtext_57-1779">
+                <span class="text-blob_57-1780">BLOB</span>
+              </div>
+              <div class="selectitemtext_57-1781">
+                <span class="text-json_57-1782">JSON</span>
+              </div>
+            </div>
+            <div class="t14_57-1783"></div>
+            <div class="t14_57-1784"></div>
+            <div class="t14_57-1785"></div>
+          </div>
+        </div>
+        <div class="container_57-1786">
+          <div class="icon_57-1787">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clip-path="url(#clip0_57_1787)">
+                <path
+                  d="M10.3335 5.00002L11.8668 6.53335C11.9914 6.6555 12.159 6.72393 12.3335 6.72393C12.508 6.72393 12.6755 6.6555 12.8002 6.53335L14.2002 5.13335C14.3223 5.00873 14.3907 4.84119 14.3907 4.66669C14.3907 4.49219 14.3223 4.32464 14.2002 4.20002L12.6668 2.66669"
+                  stroke="#D08700"
+                  stroke-width="1.33333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14.0001 1.33331L7.6001 7.73331"
+                  stroke="#D08700"
+                  stroke-width="1.33333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M5.00016 14C7.02521 14 8.66683 12.3584 8.66683 10.3334C8.66683 8.30831 7.02521 6.66669 5.00016 6.66669C2.97512 6.66669 1.3335 8.30831 1.3335 10.3334C1.3335 12.3584 2.97512 14 5.00016 14Z"
+                  stroke="#D08700"
+                  stroke-width="1.33333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_57_1787">
+                  <rect width="16" height="16" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </div>
+          <div class="text_57-1791">
+            <span class="text-primary-key--id_57-1792">Primary Key: ID</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container_57-1793">
+      <div class="button_57-1794">
+        <span class="text-cancel_57-1795">Cancel</span>
+      </div>
+      <div class="button_57-1796">
+        <div class="icon_57-1797">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g clip-path="url(#clip0_57_1797)">
+              <path
+                d="M8 5.33331C11.3137 5.33331 14 4.43788 14 3.33331C14 2.22874 11.3137 1.33331 8 1.33331C4.68629 1.33331 2 2.22874 2 3.33331C2 4.43788 4.68629 5.33331 8 5.33331Z"
+                stroke="#F3FAFF"
+                stroke-width="1.33333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2 3.33331V12.6666C2 13.1971 2.63214 13.7058 3.75736 14.0809C4.88258 14.4559 6.4087 14.6666 8 14.6666C9.5913 14.6666 11.1174 14.4559 12.2426 14.0809C13.3679 13.7058 14 13.1971 14 12.6666V3.33331"
+                stroke="#F3FAFF"
+                stroke-width="1.33333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M2 8C2 8.53043 2.63214 9.03914 3.75736 9.41421C4.88258 9.78929 6.4087 10 8 10C9.5913 10 11.1174 9.78929 12.2426 9.41421C13.3679 9.03914 14 8.53043 14 8"
+                stroke="#F3FAFF"
+                stroke-width="1.33333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+            <defs>
+              <clipPath id="clip0_57_1797">
+                <rect width="16" height="16" fill="white" />
+              </clipPath>
+            </defs>
+          </svg>
+        </div>
+        <span class="text-add-table_57-1801">Add Table</span>
+      </div>
+    </div>
+  </div>
+  <div class="primitive-button_57-1802">
+    <div class="icon_57-1803">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 4L4 12"
+          stroke="#050C13"
+          stroke-width="1.33333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M4 4L12 12"
+          stroke="#050C13"
+          stroke-width="1.33333"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <div class="dialogcontent_57-1806">
+      <span class="text-close_57-1807">Close</span>
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,45 @@
+
+<div class="modal-header">
+  <h5 class="modal-title">Add System</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+
+<div class="modal-body">
+  <form [formGroup]="form" class="grid">
+    <div class="mb-3">
+      <label class="form-label" for="name">System Name</label>
+      <input id="name" type="text" class="form-control" formControlName="name" placeholder="e.g., SAP S/4HANA" />
+      <div class="text-danger mt-1" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+        Name is required (max 50 chars).
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="env">Environment Name</label>
+      <input id="env" type="text" class="form-control" formControlName="environmentName" placeholder="e.g., DEV / QA / PROD" />
+      <div class="text-danger mt-1" *ngIf="form.get('environmentName')?.touched && form.get('environmentName')?.invalid">
+        Environment is required (max 50 chars).
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="srv">Server Name</label>
+      <input id="srv" type="text" class="form-control" formControlName="serverName" placeholder="e.g., mdm-dev-01" />
+      <div class="text-danger mt-1" *ngIf="form.get('serverName')?.touched && form.get('serverName')?.invalid">
+        Server is required (max 50 chars).
+      </div>
+    </div>
+
+    <div *ngIf="errorMsg" class="alert alert-danger mt-2">
+      {{ errorMsg }}
+    </div>
+  </form>
+</div>
+
+<div class="modal-footer">
+  <button class="btn btn-outline-secondary" (click)="close()">Cancel</button>
+  <button class="btn btn-primary" [disabled]="form.invalid || saving" (click)="save()">
+    <span *ngIf="!saving">Create</span>
+    <span *ngIf="saving" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+  </button>
+</div>

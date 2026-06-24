@@ -1,0 +1,47 @@
+<div class="modal-header">
+  <h5 class="modal-title">Delete Systems</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+
+<div class="modal-body">
+  <div class="mb-3">
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="allChecked"
+        (change)="toggleAll()"
+        id="selectAll"
+        [disabled]="!systems || systems.length === 0"
+      />
+      <label class="form-check-label" for="selectAll">Select all</label>
+    </div>
+  </div>
+
+  <div class="list" style="max-height: 300px; overflow-y: auto;">
+    <div class="form-check mb-2" *ngFor="let s of systems; trackBy: trackById">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="selected.has(s.id)"
+        (change)="toggleOne(s.id, $event)"
+        [id]="'chk-' + s.id"
+      />
+      <label class="form-check-label" [for]="'chk-' + s.id">
+        {{ s.name }}
+      </label>
+    </div>
+
+    <!-- Empty State -->
+    <div class="text-muted text-center mt-3" *ngIf="!systems || systems.length === 0">
+      No systems available to delete.
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-secondary" (click)="close()">Cancel</button>
+  <button type="button" class="btn btn-danger" [disabled]="selected.size === 0" (click)="confirm()">
+    Delete ({{ selected.size }})
+  </button>
+</div>

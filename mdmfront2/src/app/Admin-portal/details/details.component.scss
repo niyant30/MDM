@@ -1,0 +1,9269 @@
+.admin-details-layout {
+  background-color: var(--bg-app); // Crucial: The whole page background
+  color: var(--text-main);
+  transition: background-color 0.3s ease;
+}
+
+// Ensure the "Platform" and "Environment" labels also change color
+.section-label, .context-group label {
+  color: var(--text-main);
+}
+
+.static-input {
+  background-color: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+// // --- Use Theme Variables instead of hardcoded hex ---
+// $primary-blue: var(--primary-blue);
+// $bg-app: var(--bg-app);
+// $bg-card: var(--bg-card);
+// $border-color: var(--border-color);
+// $text-dark: var(--text-main);
+// $text-light: var(--text-light);
+
+// :host {
+//   display: block;
+//   background-color: $bg-app; // Use variable
+//   transition: background-color 0.3s ease;
+// }
+
+// .dashboard-wrapper {
+//   background-color: $bg-app; 
+// }
+
+// /* --- HEADER --- */
+// // Header usually stays dark blue for brand identity, but you can use var(--bg-header) 
+// // if you want the header to change too.
+
+// /* --- TABS --- */
+// .tabs-bar {
+//   background: var(--table-header-bg); // Darker in dark mode
+//   border: 1px solid $border-color;
+//   .tab-btn {
+//     color: $text-light;
+//     &.active {
+//       background-color: var(--primary-blue);
+//       color: #ffffff;
+//     }
+//   }
+// }
+
+// /* --- SELECTION CARD --- */
+// .selection-card {
+//   background: $bg-card; // Turns dark in dark mode
+//   border: 1px solid $border-color;
+//   color: $text-dark;
+
+//   .input-group label {
+//     color: $text-dark;
+//   }
+
+//   .select-wrapper select {
+//     background-color: var(--input-bg); // Dark in dark mode
+//     color: $text-dark;
+//     border: 1px solid $border-color;
+    
+//     option { background-color: var(--bg-card); }
+//   }
+// }
+
+
+// .app_21-3 {
+//   position: relative;
+//   box-sizing: border-box;
+//   background: #f3faff;
+//   height: 500px;
+//   width: -webkit-fill-available;
+// }
+// .mdm-system-prototype_5-4 {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: border-box;
+//   background: #f3faff;
+//   width: max;
+// }
+// .container_21-4 {
+//   padding: 0px 63px 1px 63px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: 1;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   background: #ffffff;
+//   width: 894px;
+//   height: 121px;
+// }
+// .container_21-5 {
+//   padding: 24px 24px 0px 24px;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 8.000007629394531px;
+//   box-sizing: border-box;
+//   height: 120px;
+//   width: -webkit-fill-available;
+// }
+// .container_21-6 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 12px;
+//   box-sizing: content-box;
+//   height: 40px;
+//   width: -webkit-fill-available;
+// }
+// .container_21-7 {
+//   padding: 8px 8px 0px 8px;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: border-box;
+//   border-radius: 10px;
+//   background: #0053b319;
+//   width: 40px;
+//   height: 40px;
+// }
+// .icon_21-8 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-9 {
+//   top: 2px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-10 {
+//   top: 5px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-11 {
+//   top: 12px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// // .heading-1_21-12 {
+// //   position: relative;
+// //   box-sizing: border-box;
+// //   width: 239px;
+// //   height: 24px;
+// // }
+// .text-master-data-management-system_21-13 {
+//   top: -2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 243px;
+//   height: 24px;
+// }
+
+// // .paragraph_21-14 {
+// //   position: relative;
+// //   box-sizing: border-box;
+// //   height: 24px;
+// //   width: -webkit-fill-available;
+// // }
+// // .text-manage-and-synchronize-master-data-across-multiple_21-15 {
+// //   top: -2px;
+// //   left: 0px;
+// //   position: absolute;
+// //   display: flex;
+// //   color: #536b85;
+// //   font-size: 16px;
+// //   font-family: Arial;
+// //   line-height: 24px;
+// //   letter-spacing: 0px;
+// //   text-decoration: none;
+// //   font-weight: 400;
+// //   text-align: left;
+// //   text-wrap: nowrap;
+// //   width: 450px;
+// //   height: 24px;
+// // }
+
+// .primitive-div_21-16 {
+//   padding: 0px 0px 24px 0px;
+//   // top: 145px;
+//   left: 87px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 32.000003814697266px;
+//   box-sizing: content-box;
+//   width: 720px;
+//   height: 1874px;
+// }
+// .tab-list_21-17 {
+//   padding: 4px 3px 3px 3px;
+//   display: flex;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: border-box;
+//   border-radius: 14px;
+//   background: #d9e7f1;
+//   width: 720px;
+//   height: 36px;
+// }
+// .primitive-button_21-18 {
+//   padding: 4px 8px 4px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 6px;
+//   box-sizing: content-box;
+//   border-radius: 14px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #ffffff;
+//   height: 30px;
+//   width: -webkit-fill-available;
+// }
+// .text-erpln_21-19 {
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .primitive-button_21-20 {
+//   padding: 4px 8px 4px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 6px;
+//   box-sizing: content-box;
+//   border-radius: 14px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   height: 30px;
+//   width: -webkit-fill-available;
+// }
+// .text-iemqs_21-21 {
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .primitive-button_21-22 {
+//   padding: 4px 8px 4px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 6px;
+//   box-sizing: content-box;
+//   border-radius: 14px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   height: 30px;
+//   width: -webkit-fill-available;
+// }
+// .text-ecom_21-23 {
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .primitive-button_21-24 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 14px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   height: 30px;
+//   width: -webkit-fill-available;
+// }
+// .text-concerto_21-25 {
+//   top: 4px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 57px;
+//   height: 20px;
+// }
+
+// .badge_21-26 {
+//   padding: 2px 6px 2px 6px;
+//   top: 4px;
+//   left: 75px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #a7dfff;
+//   width: 41px;
+//   height: 21px;
+// }
+// .text-soon_21-27 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .primitive-button_21-28 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 14px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   height: 30px;
+//   width: -webkit-fill-available;
+// }
+// .text-sap_21-29 {
+//   top: 4px;
+//   left: 19px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 29px;
+//   height: 20px;
+// }
+
+// .badge_21-30 {
+//   padding: 2px 6px 2px 6px;
+//   top: 4px;
+//   left: 59px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #a7dfff;
+//   width: 41px;
+//   height: 21px;
+// }
+// .text-soon_21-31 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .primitive-button_21-32 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 14px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   height: 30px;
+//   width: -webkit-fill-available;
+// }
+// .text-iiot_21-33 {
+//   top: 4px;
+//   left: 20px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 25px;
+//   height: 20px;
+// }
+
+// .badge_21-34 {
+//   padding: 2px 6px 2px 6px;
+//   top: 4px;
+//   left: 58px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #a7dfff;
+//   width: 41px;
+//   height: 21px;
+// }
+// .text-soon_21-35 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+.tab-panel_21-36 {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 720px;
+  height: 100%;
+}
+// .card_21-37 {
+//   padding: 24px 0px 0px 24px;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   border-radius: 14px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #ffffff;
+//   height: 107px;
+//   width: -webkit-fill-available;
+// }
+// .app_21-38 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 671px;
+//   height: 58px;
+// }
+// .container_21-39 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 8px;
+//   box-sizing: border-box;
+//   width: 208px;
+//   height: 58px;
+// }
+// .primitive-label_21-40 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   height: 14px;
+//   width: -webkit-fill-available;
+// }
+// .text-environment_21-41 {
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 14px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .primitive-button_21-42 {
+//   padding: 0px 12px 0px 12px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 146.96875px;
+//   box-sizing: content-box;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #e6f4fe;
+//   height: 36px;
+//   width: -webkit-fill-available;
+// }
+// .primitive-span_21-43 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   width: 19px;
+//   height: 20px;
+// }
+// .text-qa_21-44 {
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .icon_21-45 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-46 {
+//   top: 6px;
+//   left: 4px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .container_21-47 {
+//   top: 0px;
+//   left: 232px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 8px;
+//   box-sizing: border-box;
+//   width: 208px;
+//   height: 58px;
+// }
+// .primitive-label_21-48 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   height: 14px;
+//   width: -webkit-fill-available;
+// }
+// .text-server_21-49 {
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 14px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .primitive-button_21-50 {
+//   padding: 0px 12px 0px 12px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 31.739578247070312px;
+//   box-sizing: content-box;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #e6f4fe;
+//   height: 36px;
+//   width: -webkit-fill-available;
+// }
+// .app_21-51 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   width: 134px;
+//   height: 20px;
+// }
+// .icon_21-52 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-53 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-54 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-55 {
+//   top: 4px;
+//   left: 4px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-56 {
+//   top: 12px;
+//   left: 4px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-qa-sql02_21-57 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 120px;
+//   height: 20px;
+// }
+
+// .icon_21-58 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-59 {
+//   top: 6px;
+//   left: 4px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .container_21-60 {
+//   top: 0px;
+//   left: 463px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 8px;
+//   box-sizing: border-box;
+//   width: 208px;
+//   height: 58px;
+// }
+// .primitive-label_21-61 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   height: 14px;
+//   width: -webkit-fill-available;
+// }
+// .text-text_21-62 {
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 14px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-63 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   background: #0053b3;
+//   height: 36px;
+//   width: -webkit-fill-available;
+// }
+// .icon_21-64 {
+//   top: 10px;
+//   left: 33px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-65 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-66 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-67 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-get-mdm-details_21-68 {
+//   top: 7px;
+//   left: 65px;
+//   position: absolute;
+//   display: flex;
+//   color: #f3faff;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 107px;
+//   height: 20px;
+// }
+
+// .app_21-69 {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 23.999984741210938px;
+//   box-sizing: border-box;
+//   height: 1650px;
+//   width: -webkit-fill-available;
+// }
+// .card_21-70 {
+//   // padding: 24px 0px 24px 24px;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   border-radius: 14px;
+//   border-color: #0053b333;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: linear-gradient(180deg, #0053b30c 0%, #0053b319 100%);
+//   height: 343px;
+//   width: 100%;
+// }
+// .syncsummarycard_21-71 {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 16px;
+//   box-sizing: border-box;
+//   width: 671px;
+//   height: 100%;
+// }
+// .container_21-72 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 424.6875305175781px;
+//   box-sizing: content-box;
+//   height: 32px;
+//   width: -webkit-fill-available;
+// }
+// .heading-3_21-73 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 103px;
+//   height: 24px;
+// }
+// .text-sync-summary_21-74 {
+//   top: -2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #0053b3;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 109px;
+//   height: 24px;
+// }
+
+// .button_21-75 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   background: #0053b3;
+//   width: 143px;
+//   height: 32px;
+// }
+// .icon_21-76 {
+//   top: 8px;
+//   left: 10px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-77 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-78 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-79 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-80 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-all-tables_21-81 {
+//   top: 5px;
+//   left: 40px;
+//   position: absolute;
+//   display: flex;
+//   color: #f3faff;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 94px;
+//   height: 20px;
+// }
+
+// .container_21-82 {
+//   position: relative;
+//   box-sizing: border-box;
+//   height: 246px;
+//   width: -webkit-fill-available;
+// }
+// .card_21-83 {
+//       padding: 16px 0px 0px 24px;
+//     top: 0px;
+//     left: 10px;
+//     position: absolute;
+//     display: flex;
+
+//     flex-direction: column;
+//     justify-content: flex-start;
+//     flex-wrap: nowrap;
+//     align-items: flex-start;
+//     gap: 0px;
+//     box-sizing: content-box;
+//     border-radius: 14px;
+//     border-color: #bdd1e0;
+//     border-style: solid;
+//     border-width: 0.6666669846px;
+//     background: #ffffff;
+//     width: 78%;
+//     height: 246px;
+// }
+// .syncsummarycard_21-84 {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 12px;
+//   box-sizing: border-box;
+//   width: 278px;
+//   height: 205px;
+// }
+// .container_21-85 {
+//   display: flex
+// ;
+//     flex-direction: row;
+//     justify-content: space-between;
+//     flex-wrap: nowrap;
+//     align-items: center;
+//     gap: 105.4895782471px;
+//     box-sizing: content-box;
+//     height: 24px;
+//     width: 180%;
+// }
+// .heading-4_21-86 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 113px;
+//   height: 24px;
+// }
+// .text-erpln---ecom_21-87 {
+//   top: -2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 127px;
+//   height: 24px;
+// }
+
+// .badge_21-88 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 60px;
+//   height: 21px;
+// }
+// .text-5-tables_21-89 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-90 {
+//  display: flex;
+//     flex-direction: column;
+//     justify-content: flex-start;
+//     flex-wrap: nowrap;
+//     align-items: flex-start;
+//     gap: 8.0000076294px;
+//     box-sizing: border-box;
+//     height: 128px;
+//     width: 180%;
+// }
+// .container_21-91 {
+//   padding: 0px 8px 0px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 169.9895782470703px;
+//   box-sizing: content-box;
+//   border-radius: 4px;
+//   background: #f0fdf4;
+//   height: 37px;
+//   width: 175%;
+// }
+// .container_21-92 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   width: 68px;
+//   height: 20px;
+// }
+// .icon_21-93 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-94 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-95 {
+//   top: 7px;
+//   left: 6px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text_21-96 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 44px;
+//   height: 20px;
+// }
+// .text-synced_21-97 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 47px;
+//   height: 20px;
+// }
+
+// .badge_21-98 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dcfce7;
+//   width: 24px;
+//   height: 21px;
+// }
+// .text-4_21-99 {
+//   color: #016630;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-100 {
+//   padding: 0px 8px 0px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 155.09375px;
+//   box-sizing: content-box;
+//   border-radius: 4px;
+//   background: #fff7ed;
+//   height: 37px;
+//   width: -webkit-fill-available;
+// }
+// .container_21-101 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   width: 83px;
+//   height: 20px;
+// }
+// .icon_21-102 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-103 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-104 {
+//   top: 5px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-105 {
+//   top: 11px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text_21-106 {
+//   position: relative;
+//   box-sizing: border-box;
+//   height: 20px;
+//   width: -webkit-fill-available;
+// }
+// .text-outdated_21-107 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 58px;
+//   height: 20px;
+// }
+
+// .badge_21-108 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #ff6900;
+//   width: 24px;
+//   height: 21px;
+// }
+// .text-0_21-109 {
+//   color: #ffffff;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-110 {
+//   padding: 0px 8px 0px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 144.8125px;
+//   box-sizing: content-box;
+//   border-radius: 4px;
+//   background: #d9e7f1;
+//   height: 37px;
+//   width: -webkit-fill-available;
+// }
+// .container_21-111 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   width: 95px;
+//   height: 20px;
+// }
+// .icon_21-112 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-113 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-114 {
+//   top: 6px;
+//   left: 6px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-115 {
+//   top: 6px;
+//   left: 6px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text_21-116 {
+//   position: relative;
+//   box-sizing: border-box;
+//   height: 20px;
+//   width: -webkit-fill-available;
+// }
+// .text-not-synced_21-117 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 73px;
+//   height: 20px;
+// }
+
+// .badge_21-118 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 22px;
+//   height: 21px;
+// }
+// .text-1_21-119 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-120 {
+//       padding: 9px 0px 0px 0px;
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: flex-start;
+//     flex-wrap: nowrap;
+//     align-items: flex-start;
+//     gap: 0px;
+//     box-sizing: border-box;
+//     border-color: #bdd1e0;
+//     border-style: solid;
+//     border-top-width: 0.6666669846px;
+//     height: 29px;
+//     width: 180%;
+// }
+// .container_21-121 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 191.08334350585938px;
+//   box-sizing: content-box;
+//   height: 20px;
+//   width: -webkit-fill-available;
+// }
+// .text_21-122 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 60px;
+//   height: 20px;
+// }
+// .text-sync-rate_21-123 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 65px;
+//   height: 20px;
+// }
+
+// .text_21-124 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 27px;
+//   height: 20px;
+// }
+// .text-80-_21-125 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: 28px;
+//   height: 40px;
+// }
+
+// .card_21-126 {
+//   padding: 16px 0px 0px 24px;
+//     top: 0px;
+//     left: 89%;
+//     position: absolute;
+
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: flex-start;
+//     flex-wrap: nowrap;
+//     align-items: flex-start;
+//     gap: 0px; 
+//     box-sizing: content-box;
+//     border-radius: 14px;
+//     border-color: #bdd1e0;
+//     border-style: solid;
+//     border-width: 0.6666669846px;
+//     background: #ffffff;
+//     width: 85%;
+//     height: 246px;
+// }
+// .syncsummarycard_21-127 {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 12px;
+//   box-sizing: border-box;
+//   width: 278px;
+//   height: 205px;
+// }
+// .container_21-128 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 102.20832824707031px;
+//   box-sizing: content-box;
+//   height: 24px;
+//   width: 197%;
+// }
+// .heading-4_21-129 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 24px;
+// }
+// .text-erpln---iemqs_21-130 {
+//   top: -2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 130px;
+//   height: 24px;
+// }
+
+// .badge_21-131 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 60px;
+//   height: 21px;
+// }
+// .text-5-tables_21-132 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-133 {
+//   display: flex;
+//     flex-direction: column;
+//     justify-content: flex-start;
+//     flex-wrap: nowrap;
+//     align-items: flex-start;
+//     gap: 8.0000076294px;
+//     box-sizing: border-box;
+//     height: 128px;
+//     width: 197%;
+// }
+// .container_21-134 {
+//   padding: 0px 8px 0px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 169.9895782470703px;
+//   box-sizing: content-box;
+//   border-radius: 4px;
+//   background: #f0fdf4;
+//   height: 37px;
+//   width: -webkit-fill-available;
+// }
+// .container_21-135 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   width: 68px;
+//   height: 20px;
+// }
+// .icon_21-136 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-137 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-138 {
+//   top: 7px;
+//   left: 6px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text_21-139 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 44px;
+//   height: 20px;
+// }
+// .text-synced_21-140 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 47px;
+//   height: 20px;
+// }
+
+// .badge_21-141 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dcfce7;
+//   width: 24px;
+//   height: 21px;
+// }
+// .text-4_21-142 {
+//   color: #016630;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-143 {
+//   padding: 0px 8px 0px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 155.09375px;
+//   box-sizing: content-box;
+//   border-radius: 4px;
+//   background: #fff7ed;
+//   height: 37px;
+//   width: -webkit-fill-available;
+// }
+// .container_21-144 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   width: 83px;
+//   height: 20px;
+// }
+// .icon_21-145 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-146 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-147 {
+//   top: 5px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-148 {
+//   top: 11px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text_21-149 {
+//   position: relative;
+//   box-sizing: border-box;
+//   height: 20px;
+//   width: -webkit-fill-available;
+// }
+// .text-outdated_21-150 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 58px;
+//   height: 20px;
+// }
+
+// .badge_21-151 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #ff6900;
+//   width: 24px;
+//   height: 21px;
+// }
+// .text-0_21-152 {
+//   color: #ffffff;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-153 {
+//   padding: 0px 8px 0px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 144.81246948242188px;
+//   box-sizing: content-box;
+//   border-radius: 4px;
+//   background: #d9e7f1;
+//   height: 37px;
+//   width: -webkit-fill-available;
+// }
+// .container_21-154 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8px;
+//   box-sizing: content-box;
+//   width: 95px;
+//   height: 20px;
+// }
+// .icon_21-155 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-156 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-157 {
+//   top: 6px;
+//   left: 6px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-158 {
+//   top: 6px;
+//   left: 6px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text_21-159 {
+//   position: relative;
+//   box-sizing: border-box;
+//   height: 20px;
+//   width: -webkit-fill-available;
+// }
+// .text-not-synced_21-160 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 73px;
+//   height: 20px;
+// }
+
+// .badge_21-161 {
+//   padding: 2px 8px 2px 8px;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 22px;
+//   height: 21px;
+// }
+// .text-1_21-162 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-163 {
+//   padding: 9px 0px 0px 0px;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-top-width: 0.6666669845581055px;
+//   height: 29px;
+//   width: 197%;
+// }
+// .container_21-164 {
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: space-between;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 191.08331298828125px;
+//   box-sizing: content-box;
+//   height: 20px;
+//   width: 98%;
+// }
+// .text_21-165 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 60px;
+//   height: 20px;
+// }
+// .text-sync-rate_21-166 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 65px;
+//   height: 20px;
+// }
+
+// .text_21-167 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 27px;
+//   height: 20px;
+// }
+// .text-80-_21-168 {
+//   top: -1px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: 28px;
+//   height: 40px;
+// }
+
+// .card_21-169 {
+//   padding: 24px 0px 0px 24px;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   border-radius: 14px;
+//   border-color: #0053b333;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #0053b30c;
+//   height: 183px;
+//   width: 175%;
+// }
+// .app_21-170 {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 15.999977111816406px;
+//   box-sizing: content-box;
+//   width: 671px;
+//   height: 133px;
+// }
+// .container_21-171 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 671px;
+//   height: 77px;
+// }
+// .container_21-172 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 134px;
+//   height: 77px;
+// }
+// .container_21-173 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 134px;
+//   height: 24px;
+// }
+// .text-total-master-tables_21-174 {
+//   top: 20px;
+//   left: 70px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: center;
+//   text-wrap: wrap;
+//   width: 135px;
+//   height: 48px;
+// }
+
+// .badge_21-175 {
+//   padding: 8px 16px 8px 16px;
+//   top: 14px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #a7dfff;
+//   width: 47px;
+//   height: 49px;
+// }
+// .text-5_21-176 {
+//   color: #050c13;
+//   font-size: 24px;
+//   font-family: Arial;
+//   line-height: 32px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: center;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-177 {
+//   top: 25px;
+//   left: 195px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   background: #bdd1e0;
+//   width: 1px;
+//   height: 48px;
+// }
+
+// .container_21-178 {
+//   top: 8px;
+//   left: 167px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 4px;
+//   box-sizing: border-box;
+//   width: 73px;
+//   height: 61px;
+// }
+// .container_21-179 {
+//   position: relative;
+//   box-sizing: border-box;
+//   height: 24px;
+//   width: -webkit-fill-available;
+// }
+// .text-platform_21-180 {
+//   top: 10px;
+//   left: 46px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: center;
+//   text-wrap: nowrap;
+//   width: 60px;
+//   height: 24px;
+// }
+
+// .badge_21-181 {
+//   position: relative;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #0053b3;
+//   height: 33px;
+//   top: 10px;
+//   left: 46px;
+//   width: -webkit-fill-available;
+// }
+// .text-erpln_21-182 {
+//   top: 3px;
+//   left: 10px;
+//   position: absolute;
+//   display: flex;
+//   color: #f3faff;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: center;
+//   text-wrap: nowrap;
+//   width: 54px;
+//   height: 24px;
+// }
+
+// .container_21-183 {
+//   top: 25px;
+//   left: 305px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   background: #bdd1e0;
+//   width: 1px;
+//   height: 48px;
+// }
+
+// .container_21-184 {
+//   top: 8px;
+//   left: 273px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 89px;
+//   height: 61px;
+// }
+// .container_21-185 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 89px;
+//   height: 24px;
+// }
+// .text-environment_21-186 {
+//   top: 10px;
+//   left: 46px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: center;
+//   text-wrap: nowrap;
+//   width: 90px;
+//   height: 24px;
+// }
+
+// .badge_21-187 {
+//   top: 37px;
+//   left: 60px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 48px;
+//   height: 33px;
+// }
+// .text-qa_21-188 {
+//   top: 3px;
+//   left: 12px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 16px;
+//   font-family: Arial;
+//   line-height: 24px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: center;
+//   text-wrap: nowrap;
+//   width: 24px;
+//   height: 24px;
+// }
+
+// .container_21-189 {
+//   position: relative;
+//   box-sizing: border-box;
+//   width: 1000px;
+//   height: 40px;
+// }
+// .container_21-190 {
+//   top: 0px;
+//   left: 350px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8.000015258789062px;
+//   box-sizing: content-box;
+//   width: 450px;
+//   height: 40px;
+// }
+// .button_21-191 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 200px;
+//   height: 32px;
+// }
+// .icon_21-192 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-193 {
+//   top: 8px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-194 {
+//   top: 3px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-add-database_21-195 {
+//   top: 5px;
+//   left: 41px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 89px;
+//   height: 20px;
+// }
+
+// .button_21-196 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 200px;
+//   height: 32px;
+// }
+
+// .table-detils {
+// position: relative;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 150px;
+//   height: 32px;
+
+// }
+// .icon_21-197 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-198 {
+//   top: 2px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-199 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-200 {
+//   top: 6px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-201 {
+//   top: 10px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-add-table_21-202 {
+//   top: 5px;
+//   left: 41px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 63px;
+//   height: 20px;
+// }
+
+// .container_21-203 {
+//   padding: 0px 0px 0px 4px;
+//   top: 0px;
+//   left: 950px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 8.000038146972656px;
+//   box-sizing: content-box;
+//   border-radius: 10px;
+//   background: #d9e7f1;
+//   width: 242px;
+//   height: 40px;
+// }
+// .button_21-204 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   background: #0053b3;
+//   width: 112px;
+//   height: 32px;
+// }
+// .icon_21-205 {
+//   top: 8px;
+//   left: 10px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-206 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-207 {
+//   top: 6px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-208 {
+//   top: 10px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-209 {
+//   top: 2px;
+//   left: 6px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-210 {
+//   top: 2px;
+//   left: 10px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-grid-view_21-211 {
+//   top: 5px;
+//   left: 40px;
+//   position: absolute;
+//   display: flex;
+//   color: #f3faff;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 61px;
+//   height: 20px;
+// }
+
+// .button_21-212 {
+//   position: relative;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   width: 114px;
+//   height: 32px;
+// }
+// .icon_21-213 {
+//   top: 8px;
+//   left: 10px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-214 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-215 {
+//   top: 2px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-216 {
+//   top: 9px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-217 {
+//   top: 9px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-card-view_21-218 {
+//   top: 5px;
+//   left: 40px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 65px;
+//   height: 20px;
+// }
+
+// .container_21-219 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 250px;
+//   height: 40px;
+// }
+// .input_21-220 {
+//   padding: 4px 12px 4px 40px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 0px;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #e6f4fe;
+//   width: 250px;
+//   height: 36px;
+// }
+// .text-search-tables---_21-221 {
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .icon_21-222 {
+//   top: 12px;
+//   left: 12px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-223 {
+//   top: 11px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-224 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// // .mastertablegrid_21-225 {
+// //   padding: 1px;
+// //   display: flex;
+// //   flex-direction: column;
+// //   justify-content: flex-start;
+// //   flex-wrap: nowrap;
+// //   align-items: flex-start;
+// //   gap: 0px;
+// //   box-sizing: border-box;
+// //   overflow: hidden;
+// //   border-radius: 10px;
+// //   border-color: #bdd1e0;
+// //   border-style: solid;
+// //   border-width: 0.6666669845581055px;
+// //   height: 1076px;
+// //   width: 200%;
+// // }
+// .table_21-226 {
+//   padding: 0px -519px 0px 0px;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   height: 1075px;
+//   width: -webkit-fill-available;
+// }
+// .table_21-227 {
+//   position: relative;
+//   box-sizing: border-box;
+//   height: 1060px;
+//   width: -webkit-fill-available;
+// }
+// .tableheader_21-228 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 1237px;
+//   height: 40px;
+// }
+// .tablerow_21-229 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 40px;
+// }
+// .tablehead_21-230 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 40px;
+// }
+// .text-database_21-231 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 60px;
+//   height: 20px;
+// }
+
+// .tablehead_21-232 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 40px;
+// }
+// .text-table-name_21-233 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 75px;
+//   height: 20px;
+// }
+
+// .tablehead_21-234 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 40px;
+// }
+// .text-description_21-235 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 71px;
+//   height: 20px;
+// }
+
+// .tablehead_21-236 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 40px;
+// }
+// .text-schema_21-237 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 52px;
+//   height: 20px;
+// }
+
+// .tablehead_21-238 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 40px;
+// }
+// .text-last-updated_21-239 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 84px;
+//   height: 20px;
+// }
+
+// .tablehead_21-240 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 40px;
+// }
+// .text-ecom-sync_21-241 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: 73px;
+//   height: 40px;
+// }
+
+// .tablehead_21-242 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 40px;
+// }
+// .text-iemqs-sync_21-243 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: 76px;
+//   height: 40px;
+// }
+
+// .tablehead_21-244 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 40px;
+// }
+// .text-actions_21-245 {
+//   top: 9px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 46px;
+//   height: 20px;
+// }
+
+// .tablebody_21-246 {
+//   top: 40px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 1237px;
+//   height: 1020px;
+// }
+// .tablerow_21-247 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-248 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-249 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-250 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-251 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-252 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-253 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-254 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-255 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-glaccounts_21-256 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 99px;
+//   height: 20px;
+// }
+
+// .tablecell_21-257 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-general-ledger-chart-of-accounts_21-258 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 204px;
+//   height: 20px;
+// }
+
+// .tablecell_21-259 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-260 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 59px;
+//   height: 21px;
+// }
+// .icon_21-261 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-262 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-263 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-264 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-dbo_21-265 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 21px;
+//   height: 16px;
+// }
+
+// .tablecell_21-266 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-29--2025--12-00-pm_21-267 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 152px;
+//   height: 20px;
+// }
+
+// .tablecell_21-268 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-269 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-270 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-271 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-272 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-273 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-274 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-275 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-276 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-277 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-278 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-279 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-280 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-281 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-282 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-283 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dbeafe;
+//   width: 56px;
+//   height: 21px;
+// }
+// .text-synced_21-284 {
+//   color: #193cb8;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-285 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-sep-29--2025--01-00-pm_21-286 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-287 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-288 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-289 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-290 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-291 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-292 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-293 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-294 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-295 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-296 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-297 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-298 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-299 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-300 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-301 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-302 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-303 {
+//   top: 21px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-304 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-305 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-306 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-307 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-308 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-309 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-310 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-311 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-glaccounts_21-312 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 99px;
+//   height: 20px;
+// }
+
+// .tablecell_21-313 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-general-ledger-chart-of-accounts_21-314 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 204px;
+//   height: 20px;
+// }
+
+// .tablecell_21-315 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-316 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 79px;
+//   height: 21px;
+// }
+// .icon_21-317 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-318 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-319 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-320 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-finance_21-321 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 43px;
+//   height: 16px;
+// }
+
+// .tablecell_21-322 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-29--2025--12-00-pm_21-323 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 152px;
+//   height: 20px;
+// }
+
+// .tablecell_21-324 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-325 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-326 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-327 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-328 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-329 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-330 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-331 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-332 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-333 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-334 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-335 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-336 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-337 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-338 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-339 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dbeafe;
+//   width: 56px;
+//   height: 21px;
+// }
+// .text-synced_21-340 {
+//   color: #193cb8;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-341 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-sep-29--2025--01-00-pm_21-342 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-343 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-344 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-345 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-346 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-347 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-348 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-349 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-350 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-351 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-352 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-353 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-354 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-355 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-356 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-357 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-358 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-359 {
+//   top: 204px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-360 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-361 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-362 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-363 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-364 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-365 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-366 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-367 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-costcenters_21-368 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 101px;
+//   height: 20px;
+// }
+
+// .tablecell_21-369 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-cost-center-hierarchy-and-definitions_21-370 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 228px;
+//   height: 20px;
+// }
+
+// .tablecell_21-371 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-372 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 59px;
+//   height: 21px;
+// }
+// .icon_21-373 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-374 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-375 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-376 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-dbo_21-377 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 21px;
+//   height: 16px;
+// }
+
+// .tablecell_21-378 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-28--2025--10-30-am_21-379 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 151px;
+//   height: 20px;
+// }
+
+// .tablecell_21-380 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-381 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-382 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-383 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-384 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-385 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-386 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-387 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-388 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-389 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-390 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-391 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-392 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-393 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-394 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-395 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dbeafe;
+//   width: 56px;
+//   height: 21px;
+// }
+// .text-synced_21-396 {
+//   color: #193cb8;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-397 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-sep-28--2025--11-15-am_21-398 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-399 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-400 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-401 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-402 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-403 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-404 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-405 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-406 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-407 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-408 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-409 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-410 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-411 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-412 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-413 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-414 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-415 {
+//   top: 306px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-416 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-417 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-418 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-419 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-420 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-421 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-422 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-423 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-costcenters_21-424 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 101px;
+//   height: 20px;
+// }
+
+// .tablecell_21-425 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-cost-center-hierarchy-and-definitions_21-426 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 228px;
+//   height: 20px;
+// }
+
+// .tablecell_21-427 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-428 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 100px;
+//   height: 21px;
+// }
+// .icon_21-429 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-430 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-431 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-432 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-accounting_21-433 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 60px;
+//   height: 16px;
+// }
+
+// .tablecell_21-434 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-28--2025--10-30-am_21-435 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 151px;
+//   height: 20px;
+// }
+
+// .tablecell_21-436 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-437 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-438 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-439 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-440 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-441 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-442 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-443 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-444 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-445 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-446 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-447 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-448 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-449 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-450 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-451 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dbeafe;
+//   width: 56px;
+//   height: 21px;
+// }
+// .text-synced_21-452 {
+//   color: #193cb8;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-453 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-sep-28--2025--11-15-am_21-454 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-455 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-456 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-457 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-458 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-459 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-460 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-461 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-462 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-463 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-464 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-465 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-466 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-467 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-468 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-469 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-470 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-471 {
+//   top: 408px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-472 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-473 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-474 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-475 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-476 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-477 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-hr-db_21-478 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 102px;
+//   height: 20px;
+// }
+
+// .tablecell_21-479 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-employees_21-480 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 92px;
+//   height: 20px;
+// }
+
+// .tablecell_21-481 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-employee-master-data-and-organizational-structure_21-482 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 317px;
+//   height: 20px;
+// }
+
+// .tablecell_21-483 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-484 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 59px;
+//   height: 21px;
+// }
+// .icon_21-485 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-486 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-487 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-488 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-dbo_21-489 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 21px;
+//   height: 16px;
+// }
+
+// .tablecell_21-490 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-30--2025--08-45-am_21-491 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 151px;
+//   height: 20px;
+// }
+
+// .tablecell_21-492 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-493 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-494 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-495 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-496 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-497 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-498 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-499 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-500 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-501 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-502 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-503 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-504 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-505 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-506 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-507 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dbeafe;
+//   width: 56px;
+//   height: 21px;
+// }
+// .text-synced_21-508 {
+//   color: #193cb8;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-509 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-sep-30--2025--09-30-am_21-510 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-511 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-512 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-513 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-514 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-515 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-516 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-517 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-518 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-519 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-520 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-521 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-522 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-523 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-524 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-525 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-526 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-527 {
+//   top: 510px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-528 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-529 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-530 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-531 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-532 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-533 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-hr-db_21-534 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 102px;
+//   height: 20px;
+// }
+
+// .tablecell_21-535 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-employees_21-536 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 92px;
+//   height: 20px;
+// }
+
+// .tablecell_21-537 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-employee-master-data-and-organizational-structure_21-538 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 317px;
+//   height: 20px;
+// }
+
+// .tablecell_21-539 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-540 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 54px;
+//   height: 21px;
+// }
+// .icon_21-541 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-542 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-543 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-544 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-hr_21-545 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 18px;
+//   height: 16px;
+// }
+
+// .tablecell_21-546 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-30--2025--08-45-am_21-547 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 151px;
+//   height: 20px;
+// }
+
+// .tablecell_21-548 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-549 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-550 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-551 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-552 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-553 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-554 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-555 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-556 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-557 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-558 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-559 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-560 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-561 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-562 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-563 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dbeafe;
+//   width: 56px;
+//   height: 21px;
+// }
+// .text-synced_21-564 {
+//   color: #193cb8;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-565 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-sep-30--2025--09-30-am_21-566 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-567 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-568 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-569 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-570 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-571 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-572 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-573 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-574 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-575 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-576 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-577 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-578 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-579 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-580 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-581 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-582 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-583 {
+//   top: 612px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-584 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-585 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-586 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-587 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-588 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-589 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-590 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-591 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-assetmaster_21-592 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 101px;
+//   height: 20px;
+// }
+
+// .tablecell_21-593 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-fixed-assets-and-depreciation-information_21-594 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 260px;
+//   height: 20px;
+// }
+
+// .tablecell_21-595 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-596 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 59px;
+//   height: 21px;
+// }
+// .icon_21-597 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-598 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-599 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-600 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-dbo_21-601 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 21px;
+//   height: 16px;
+// }
+
+// .tablecell_21-602 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-27--2025--02-20-pm_21-603 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 152px;
+//   height: 20px;
+// }
+
+// .tablecell_21-604 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-605 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-606 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-607 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-608 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-609 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-610 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-611 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-612 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-613 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-614 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-615 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-616 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-617 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-618 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-619 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-620 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-621 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-never-synced_21-622 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-623 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-624 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-625 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-626 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-627 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-628 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-629 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-630 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-631 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-632 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-633 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-634 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-635 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-636 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-637 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-638 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-639 {
+//   top: 714px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-640 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-641 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-642 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-643 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-644 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-645 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-646 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-647 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-assetmaster_21-648 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 101px;
+//   height: 20px;
+// }
+
+// .tablecell_21-649 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-fixed-assets-and-depreciation-information_21-650 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 260px;
+//   height: 20px;
+// }
+
+// .tablecell_21-651 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-652 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 72px;
+//   height: 21px;
+// }
+// .icon_21-653 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-654 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-655 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-656 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-assets_21-657 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 37px;
+//   height: 16px;
+// }
+
+// .tablecell_21-658 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-27--2025--02-20-pm_21-659 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 152px;
+//   height: 20px;
+// }
+
+// .tablecell_21-660 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-661 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-662 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-663 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-664 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-665 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-666 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-667 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-668 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-669 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-670 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-671 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-672 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-673 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-674 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-675 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-676 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-677 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-never-synced_21-678 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-679 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-680 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-681 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-682 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-683 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-684 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-685 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-686 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-687 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-688 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-689 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-690 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-691 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-692 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-693 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-694 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-695 {
+//   top: 816px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-bottom-width: 0.6666669845581055px;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-696 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-697 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-698 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-699 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-700 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-701 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-702 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-703 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-assetmaster_21-704 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 101px;
+//   height: 20px;
+// }
+
+// .tablecell_21-705 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-fixed-assets-and-depreciation-information_21-706 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 260px;
+//   height: 20px;
+// }
+
+// .tablecell_21-707 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-708 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 64px;
+//   height: 21px;
+// }
+// .icon_21-709 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-710 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-711 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-712 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-fwh_21-713 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 28px;
+//   height: 16px;
+// }
+
+// .tablecell_21-714 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-27--2025--02-20-pm_21-715 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 152px;
+//   height: 20px;
+// }
+
+// .tablecell_21-716 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-717 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-718 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-719 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-720 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-721 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-722 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-723 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-724 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-725 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-726 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-727 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-728 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-729 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-730 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-731 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-732 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-733 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-never-synced_21-734 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-735 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-736 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-737 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-738 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-739 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-740 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-741 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-742 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-743 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-744 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-745 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-746 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-747 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-748 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-749 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-750 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+// .tablerow_21-751 {
+//   top: 918px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 1237px;
+//   height: 102px;
+// }
+// .tablecell_21-752 {
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 157px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-753 {
+//   top: 41px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 141px;
+//   height: 20px;
+// }
+// .icon_21-754 {
+//   top: 2px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-755 {
+//   top: 1px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-756 {
+//   top: 3px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-757 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-erpln-finance-db_21-758 {
+//   top: -1px;
+//   left: 24px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 132px;
+//   height: 20px;
+// }
+
+// .tablecell_21-759 {
+//   top: 0px;
+//   left: 157px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 114px;
+//   height: 102px;
+// }
+// .text-tbl-taxcodes_21-760 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 85px;
+//   height: 20px;
+// }
+
+// .tablecell_21-761 {
+//   top: 0px;
+//   left: 271px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 331px;
+//   height: 102px;
+// }
+// .text-tax-codes-and-rates-configuration_21-762 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #536b85;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 210px;
+//   height: 20px;
+// }
+
+// .tablecell_21-763 {
+//   top: 0px;
+//   left: 601px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 116px;
+//   height: 102px;
+// }
+// .badge_21-764 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 59px;
+//   height: 21px;
+// }
+// .icon_21-765 {
+//   top: 5px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-766 {
+//   top: 1px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-767 {
+//   top: 6px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-768 {
+//   top: 9px;
+//   left: 1px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-dbo_21-769 {
+//   top: 2px;
+//   left: 29px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 21px;
+//   height: 16px;
+// }
+
+// .tablecell_21-770 {
+//   top: 0px;
+//   left: 717px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 161px;
+//   height: 102px;
+// }
+// .text-sep-26--2025--09-00-am_21-771 {
+//   top: 40px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 151px;
+//   height: 20px;
+// }
+
+// .tablecell_21-772 {
+//   top: 0px;
+//   left: 878px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 126px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-773 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 110px;
+//   height: 85px;
+// }
+// .badge_21-774 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   width: 80px;
+//   height: 21px;
+// }
+// .text-not-synced_21-775 {
+//   color: #050c13;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-776 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 110px;
+//   height: 16px;
+// }
+// .text-never-synced_21-777 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: wrap;
+//   width: -webkit-fill-available;
+// }
+
+// .button_21-778 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-779 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-780 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-781 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-782 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-783 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-784 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-785 {
+//   top: 0px;
+//   left: 1004px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 140px;
+//   height: 102px;
+// }
+// .mastertablegrid_21-786 {
+//   top: 8px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 124px;
+//   height: 85px;
+// }
+// .badge_21-787 {
+//   padding: 2px 8px 2px 8px;
+//   top: 0px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: center;
+//   flex-wrap: nowrap;
+//   align-items: center;
+//   gap: 4px;
+//   box-sizing: content-box;
+//   overflow: hidden;
+//   border-radius: 8px;
+//   border-color: #00000000;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #dbeafe;
+//   width: 56px;
+//   height: 21px;
+// }
+// .text-synced_21-788 {
+//   color: #193cb8;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .container_21-789 {
+//   top: 29px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+//   flex-direction: row;
+//   justify-content: flex-start;
+//   flex-wrap: nowrap;
+//   align-items: flex-start;
+//   gap: 0px;
+//   box-sizing: content-box;
+//   width: 124px;
+//   height: 16px;
+// }
+// .text-sep-26--2025--10-00-am_21-790 {
+//   color: #536b85;
+//   font-size: 12px;
+//   font-family: Arial;
+//   line-height: 16px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+// }
+
+// .button_21-791 {
+//   top: 53px;
+//   left: 0px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 110px;
+//   height: 32px;
+// }
+// .icon_21-792 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-793 {
+//   top: 2px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-794 {
+//   top: 2px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-795 {
+//   top: 8px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-796 {
+//   top: 11px;
+//   left: 2px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-sync-now_21-797 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 64px;
+//   height: 20px;
+// }
+
+// .tablecell_21-798 {
+//   top: 0px;
+//   left: 1143px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   width: 94px;
+//   height: 102px;
+// }
+// .button_21-799 {
+//   top: 35px;
+//   left: 8px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   border-radius: 8px;
+//   border-color: #bdd1e0;
+//   border-style: solid;
+//   border-width: 0.6666669845581055px;
+//   background: #f3faff;
+//   width: 78px;
+//   height: 32px;
+// }
+// .icon_21-800 {
+//   top: 8px;
+//   left: 11px;
+//   position: absolute;
+//   display: flex;
+//   box-sizing: border-box;
+//   overflow: hidden;
+//   display: flex;
+// }
+// .vector_21-801 {
+//   top: 1px;
+//   left: 3px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-802 {
+//   top: 1px;
+//   left: 9px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-803 {
+//   top: 6px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-804 {
+//   top: 9px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .vector_21-805 {
+//   top: 11px;
+//   left: 5px;
+//   position: absolute;
+//   display: flex;
+//   display: flex;
+// }
+
+// .text-view_21-806 {
+//   top: 5px;
+//   left: 37px;
+//   position: absolute;
+//   display: flex;
+//   color: #050c13;
+//   font-size: 14px;
+//   font-family: Arial;
+//   line-height: 20px;
+//   letter-spacing: 0px;
+//   text-decoration: none;
+//   font-weight: 400;
+//   text-align: left;
+//   text-wrap: nowrap;
+//   width: 31px;
+//   height: 20px;
+// }
+
+.dark-modal .modal-content {
+			background-color: #292b2c;
+			color: white;
+		}
+		.dark-modal .close {
+			color: white;
+		}
+		.light-blue-backdrop {
+			background-color: #5cb3fd;
+		}
+

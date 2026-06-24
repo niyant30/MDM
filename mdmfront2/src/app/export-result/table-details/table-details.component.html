@@ -1,0 +1,132 @@
+<div class="table-details-container">
+  
+  <!-- 1. HEADER SECTION -->
+  <div class="table-header">
+    <div class="stats">
+      <div class="stat-box">
+         <div class="stat-number">{{ totalMasterTables }}</div>
+        <div class="stat-label">Total Tables</div>
+      </div>
+      <div class="stat-info">
+        <div class="info-item">
+          <span class="label">Platform</span>
+          <span class="badge blue">{{ platformLabel }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Environment</span>
+          <span class="badge gray">{{ environmentLabel }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search tables or descriptions..." />
+        <span class="icon">🔍</span>
+      </div>
+
+      <select class="btn light" [(ngModel)]="selectedSyncFilter">
+        <option value="all">All Sync Status</option>
+        <option value="synced">Synced</option>
+        <option value="notSynced">Not Synced</option>
+      </select>
+
+      <select class="btn light" [(ngModel)]="selectedApp">
+        <option value="all">All Source Apps</option>
+        <option *ngFor="let app of sourceApps" [value]="app">{{ app }}</option>
+      </select>
+
+      <div class="view-toggle">
+        <button class="btn" [class.active]="viewMode === 'grid'" (click)="setView('grid')">Grid</button>
+        <button class="btn" [class.active]="viewMode === 'card'" (click)="setView('card')">Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. GRID VIEW -->
+  <div class="table-wrapper" *ngIf="viewMode === 'grid'">
+    <table>
+      <thead>
+        <tr>
+          <th>Database</th>
+          <th>Schema</th>
+          <th>Table Name</th>
+          <th>Description</th>
+          <th>Admin Remarks</th>
+          <th>Last Updated</th>
+          <th>MDM Sync</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of filteredData" [class.not-synced]="isRowNotSynced(row)">
+          <!-- Database -->
+          <td><div class="cell-db"><span class="icon">🗄️</span> {{ row.database }}</div></td>
+          
+          <!-- Schema -->
+          <td><span class="badge gray" style="color: black;">{{ row.schema }}</span></td>
+
+          <!-- Table Name -->
+          <td class="fw-bold">{{ row.tableName }}</td>
+
+          <!-- Technical Description -->
+          <td class="text-muted small">{{ row.tableDescription || 'N/A' }}</td>
+
+          <!-- Admin Remarks (With Floating Edit Button) -->
+          <td class="description-cell">
+            <div class="desc-wrapper">
+              <div class="desc-text">{{ row.remarks || 'No remarks added.' }}</div>
+              <button class="action-btn-floating" (click)="openActionPopup(row)">✎</button>
+            </div>
+          </td>
+
+          <!-- Source Last Updated -->
+          <td class="text-muted small">
+           {{ row.BatchDate | date:'mediumDate':'UTC' }}<br>
+            <small>{{ row.BatchDate | date:'shortTime':'UTC' }}</small>
+          </td>
+          
+          <!-- MDM Sync -->
+          <td>
+            <div class="sync-status">
+              <span class="badge" [ngClass]="isSyncedForCurrent(row) ? 'success' : 'danger'">
+                {{ isSyncedForCurrent(row) ? 'Synced' : 'Not Synced' }}
+              </span>
+              <div class="small-text" *ngIf="isValidDate(row.MDMLastUpdated)">
+                {{ row.BatchDate | date:'short':'UTC' }}
+              </div>
+              <div class="small-text" *ngIf="!isValidDate(row.BatchDate)">
+              Never Synced
+            </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3. CARD VIEW -->
+  <div class="cards-wrapper" *ngIf="viewMode === 'card'">
+    <div class="cards-grid">
+      <div class="table-card" *ngFor="let row of filteredData">
+        <div class="card-header">
+          <div class="table-title">{{ row.tableName }}</div>
+          <div class="table-subtitle text-muted">{{ row.tableDescription }}</div>
+        </div>
+        <div class="card-row"><span class="label">Remarks:</span><span class="value">{{ row.remarks || 'None' }}</span></div>
+        <div class="card-row"><span class="label">Source App:</span><span class="value">{{ row.sourceApp }}</span></div>
+        <div class="card-row"><span class="label">Updated:</span><span class="value">{{ row.MDMLastUpdated | date:'short':'UTC' }}</span></div>
+        <div class="card-sync">
+          <div class="sync-pill" [ngClass]="isSyncedForCurrent(row) ? 'synced' : 'not-synced'">
+            {{ isSyncedForCurrent(row) ? 'Synced' : 'Not Synced' }}
+          </div>
+          <div class="sync-date" *ngIf="isValidDate(row.BatchDate)">{{ row.BatchDate | date:'short':'UTC' }}</div>
+        </div>
+        <div class="card-actions">
+           <button class="btn small light" (click)="openActionPopup(row)">Edit Remarks</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ 

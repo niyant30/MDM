@@ -1,0 +1,47 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <img class="login-ico" src="./assets/L&TN.jpg" >
+    
+      
+    </div>
+
+    <!-- 🟢 NEW SSO BUTTON -->
+    <button type="button" class="sso-btn" (click)="loginSSO()" [disabled]="loading">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" width="20">
+      Login with Microsoft (SSO)
+    </button>
+
+    <!-- <div class="divider"><span>OR</span></div>
+    
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      
+      <div class="form-group">
+        <label for="psNumber">PS Number *</label>
+        <input
+          id="psNumber"
+          type="text"
+          formControlName="psNumber"
+          placeholder="Enter PS Number"
+        />
+      </div>
+
+      
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter Password"
+        />
+      </div>
+
+      
+      <button type="submit" class="login-btn" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+  </div> -->
+</div>

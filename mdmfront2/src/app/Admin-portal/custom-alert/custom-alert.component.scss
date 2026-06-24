@@ -1,0 +1,65 @@
+.custom-alert-modal {
+  background: var(--bg-card, #ffffff);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color, #D1D5DB);
+  color: var(--text-primary, #0F172A);
+
+  .modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .icon { font-size: 18px; }
+      
+      .modal-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* Color Themes for the Header */
+  &.success .modal-header { background-color: var(--success-bg, #DCFCE7); color: var(--success-text, #166534); }
+  &.error .modal-header { background-color: var(--danger-bg, #FEE2E2); color: var(--danger-text, #991B1B); }
+  &.info .modal-header { background-color: var(--primary-blue, #003366); color: #ffffff; }
+
+  .modal-body {
+    padding: 25px 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-primary);
+  }
+
+  .modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-table-header, #F8FAFC);
+    display: flex;
+    justify-content: center;
+
+    .btn-primary {
+      background-color: var(--primary-blue, #003366);
+      color: #ffffff;
+      border: none;
+      padding: 8px 30px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background-color: var(--brand-blue-hover, #002244);
+      }
+    }
+  }
+}

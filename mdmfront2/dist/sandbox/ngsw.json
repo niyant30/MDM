@@ -1,0 +1,95 @@
+{
+  "configVersion": 1,
+  "timestamp": 1780123387588,
+  "index": "/mdmapp/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/mdmapp/index.html",
+        "/mdmapp/main.f5d3c1d1a02ad410.js",
+        "/mdmapp/manifest.webmanifest",
+        "/mdmapp/polyfills.72f33645b5216de2.js",
+        "/mdmapp/runtime.48ce11980a65c7c7.js",
+        "/mdmapp/styles.db186ab779912758.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/mdmapp/assets/L&T.png",
+        "/mdmapp/assets/L&TN.jpg",
+        "/mdmapp/assets/LT.ICO",
+        "/mdmapp/assets/icons/icon-128x128.png",
+        "/mdmapp/assets/icons/icon-144x144.png",
+        "/mdmapp/assets/icons/icon-152x152.png",
+        "/mdmapp/assets/icons/icon-192x192.png",
+        "/mdmapp/assets/icons/icon-384x384.png",
+        "/mdmapp/assets/icons/icon-512x512.png",
+        "/mdmapp/assets/icons/icon-72x72.png",
+        "/mdmapp/assets/icons/icon-96x96.png",
+        "/mdmapp/assets/lt-logo.png",
+        "/mdmapp/fa-brands-400.27ef4111ee775ef5.woff2",
+        "/mdmapp/fa-regular-400.586044012116c300.woff2",
+        "/mdmapp/fa-solid-900.be3dfdfdf593abab.woff2",
+        "/mdmapp/fa-v4compatibility.8995e4d2c3a1aa41.woff2"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/mdmapp/assets/L&T.png": "79b82b12640adfb7dbd718c7186f7b492931b616",
+    "/mdmapp/assets/L&TN.jpg": "df990e0d76d0d592cf8889f206de7871f9f35e44",
+    "/mdmapp/assets/LT.ICO": "78b170f07e167d3e2b8e75280f5a9fa180bcb260",
+    "/mdmapp/assets/icons/icon-128x128.png": "f912963bdc6d5a38d8f1dd0afbaab2ce8d657acb",
+    "/mdmapp/assets/icons/icon-144x144.png": "b155fd5f2fd5d2ea7760721063003c4cd95fd783",
+    "/mdmapp/assets/icons/icon-152x152.png": "eae6e0f0c8afb8aaae339e2a569b43e9238e5e6c",
+    "/mdmapp/assets/icons/icon-192x192.png": "15c4180454633880d98674aa7394656196c91584",
+    "/mdmapp/assets/icons/icon-384x384.png": "94a915751ef6c9282df9aea405ad679230631814",
+    "/mdmapp/assets/icons/icon-512x512.png": "1de182f76f7329dfa8f9fcdd1fdcdd695bea6a99",
+    "/mdmapp/assets/icons/icon-72x72.png": "aa88a6096bd973be7f6d7a5489bfa6bc2463f8c4",
+    "/mdmapp/assets/icons/icon-96x96.png": "7fb8f59c30ce2ff12c700321a0b39e14b3dc8f95",
+    "/mdmapp/assets/lt-logo.png": "9c2fe314fbe4afd16d59a6745dde666e8d942a6c",
+    "/mdmapp/fa-brands-400.27ef4111ee775ef5.woff2": "ed94030ca212e1857a6014496e7a6a43e64789e4",
+    "/mdmapp/fa-regular-400.586044012116c300.woff2": "a1e663df38f3616e677a2ffd0c20cc58c87b7703",
+    "/mdmapp/fa-solid-900.be3dfdfdf593abab.woff2": "49c2d746beabbaa5b1a58d660b217feb34272636",
+    "/mdmapp/fa-v4compatibility.8995e4d2c3a1aa41.woff2": "ed95837812146abe9cb9293922f80205785e8c6b",
+    "/mdmapp/index.html": "93c111aa25c8ae0cacb424669155213eaa7f4586",
+    "/mdmapp/main.f5d3c1d1a02ad410.js": "979f7070d2cee8e9ef468d676c021c92868af2d0",
+    "/mdmapp/manifest.webmanifest": "e13577e9817bde7c3ea1af3fcc523f86335d0f73",
+    "/mdmapp/polyfills.72f33645b5216de2.js": "85e555965fb0066bcc9848797966cc6215cad747",
+    "/mdmapp/runtime.48ce11980a65c7c7.js": "1af84de795795e31d17be99c9cecbef7a1b4e3d3",
+    "/mdmapp/styles.db186ab779912758.css": "16db78504c1eccaa42470e1c52cd807fdf7afc01"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}

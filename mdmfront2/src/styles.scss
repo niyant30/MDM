@@ -1,0 +1,109 @@
+/* ==========================================================================
+   GLOBAL THEME VARIABLES
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------
+     LIGHT THEME (YOUR EXACT ORIGINAL COLORS)
+     --------------------------------------------------------- */
+  
+  /* Backgrounds */
+  --bg-main: #f4f7fc;          /* Your original app background */
+  --bg-card: #ffffff;          /* White cards and tables */
+  --bg-header: #003f72;        /* Your original L&T blue header */
+  --bg-tab-track: #f9fafb;     /* Your original tab list background */
+  --bg-input: #f8fafc;         /* Your original select/input background */
+  --bg-table-header: #f3f6fa;  /* Original table th background */
+  --bg-row-hover: #f9fafb;     /* Row hover color */
+
+  /* Text Colors */
+  --text-primary: #050c13;     /* Your original dark text (Titles, Table data) */
+  --text-secondary: #536b85;   /* Your original muted text (Descriptions, Dates) */
+  --text-on-primary: #ffffff;  /* White text on blue buttons */
+  
+  /* Borders */
+  --border-color: #e5e7eb;     /* Your original border color for cards/tables */
+
+  /* Brand / Buttons */
+  --brand-blue: #003366;       /* Your original primary button blue */
+  --brand-blue-hover: #003d8a;
+
+  /* Sync Summary Card Colors (From your original CSS) */
+  --stat-success-bg: #f0fdf4;
+  --stat-success-border: #bbf7d0;
+  --stat-success-text: #15803d;
+  
+  --stat-danger-bg: #fff7ed;   /* Note: Your original CSS used this for Outdated/Not Synced */
+  --stat-danger-border: #fecaca;
+  --stat-danger-text: #b91c1c;
+
+  /* Pill Badges (Synced / Not Synced in table) */
+  --pill-synced-bg: #e0f2fe;
+  --pill-synced-text: #0369a1;
+  --pill-notsynced-bg: #fee2e2;
+  --pill-notsynced-text: #b91c1c;
+}
+
+/* ---------------------------------------------------------
+   DARK THEME (Applied when data-theme='dark' is active)
+   --------------------------------------------------------- */
+[data-theme='dark'] {
+  
+  /* Backgrounds */
+  --bg-main: #0b1120;          /* Deep dark blue/black page background */
+  --bg-card: #1e293b;          /* Dark slate for cards and tables */
+  --bg-header: #020617;        /* Very dark top header */
+  --bg-tab-track: #334155;     /* Darker tab list background */
+  --bg-input: #0f172a;         /* Dark inputs/selects */
+  --bg-table-header: #1e293b;  /* Table header matches card */
+  --bg-row-hover: #334155;
+
+  /* Text Colors */
+  --text-primary: #f8fafc;     /* Bright white for main text */
+  --text-secondary: #94a3b8;   /* Light gray for descriptions/dates */
+  --text-on-primary: #ffffff;
+  
+  /* Borders */
+  --border-color: #475569;     /* Subtle dark border */
+
+  /* Brand / Buttons */
+  --brand-blue: #3b82f6;       /* Lighter, brighter blue to pop on dark backgrounds */
+  --brand-blue-hover: #60a5fa;
+
+  /* Sync Summary Card Colors (Dark Mode variations) */
+  --stat-success-bg: #064e3b;
+  --stat-success-border: #047857;
+  --stat-success-text: #34d399;
+  
+  --stat-danger-bg: #7f1d1d;
+  --stat-danger-border: #b91c1c;
+  --stat-danger-text: #f87171;
+
+  /* Pill Badges */
+  --pill-synced-bg: #0c4a6e;
+  --pill-synced-text: #38bdf8;
+  --pill-notsynced-bg: #7f1d1d;
+  --pill-notsynced-text: #fca5a5;
+}
+
+/* ==========================================================================
+   GLOBAL BODY STYLES
+   ========================================================================== */
+body, html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* Apply the background and text globally so it switches automatically */
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  /* Smooth transition when clicking the Dark/Light button */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Global focus outline for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}

@@ -1,0 +1,485 @@
+<!-- <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div [class]="router.url.includes('/mdm') ? 'mdm-system-prototype_5-4' : 'mdm-system-prototype_5-4-details'" [formGroup]="mdmForm">
+
+  <div class="app_5-5">
+    <div class="container_5-6">
+      <div class="container_5-7">
+        <div class="container_5-8">
+          <div class="container_5-9">
+            <div class="icon_5-10">
+             
+              <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.6667 8C17.6372 8 21.6667 6.65685 21.6667 5C21.6667 3.34315 17.6372 2 12.6667 2C7.69612 2 3.66669 3.34315 3.66669 5C3.66669 6.65685 7.69612 8 12.6667 8Z" stroke="#0053B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.66669 5V19C3.66669 19.7956 4.6149 20.5587 6.30273 21.1213C7.99055 21.6839 10.2797 22 12.6667 22C15.0536 22 17.3428 21.6839 19.0306 21.1213C20.7185 20.5587 21.6667 19.7956 21.6667 19V5" stroke="#0053B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.66669 12C3.66669 12.7956 4.6149 13.5587 6.30273 14.1213C7.99055 14.6839 10.2797 15 12.6667 15C15.0536 15 17.3428 14.6839 19.0306 14.1213C20.7185 13.5587 21.6667 12.7956 21.6667 12" stroke="#0053B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="heading-1_5-14">
+            <span class="text-master-data-management-system_5-15">Master Data Management System</span>
+          </div>
+        </div>
+        <div class="paragraph_5-16">
+          <span class="text-manage-and-synchronize-master-data-across-multiple_5-17">Manage and synchronize master data across multiple platforms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="primitive-div_5-18">
+      
+      
+      <div class="tab-list_5-19">
+        <div *ngIf="loadingSystems">Loading Systems...</div>
+        
+        <div
+          class="primitive-button_5-20"
+          *ngFor="let system of systems; trackBy: trackById"
+          [ngClass]="{'active': activePrimitiveId === system.id}"
+          (click)="setActivePrimitive(system.id)"
+          style="cursor: pointer;" 
+        >
+       
+          <span [class]="'text-' + system.name.toLowerCase()">{{ system.name }}</span>
+        </div>
+      </div>
+
+      <div class="card_5-38">
+        <div class="app_5-39">
+
+        
+          <div class="container_5-40">
+            <div class="primitive-label_5-41">
+              <span class="text-environment_5-42">Environment</span>
+            </div>
+            
+            <select
+              class="primitive-button_5-43"
+              formControlName="environment"
+              (change)="onEnvironmentChange()"
+            >
+              <option value="" disabled selected>
+                {{ loadingEnvironments ? 'Loading...' : 'Select environment' }}
+              </option>
+              <option
+                *ngFor="let env of environments; trackBy: trackById"
+                [value]="env.id"
+              >
+                {{ env.name }}
+              </option>
+            </select>
+          </div>
+
+      
+          <div class="container_5-48">
+            <div class="primitive-label_5-49">
+              <span class="text-server_5-50">Server</span>
+            </div>
+            
+            <select
+              class="primitive-button_5-51"
+              formControlName="server"
+              (change)="onServerChange()"
+            >
+              <option value="" disabled selected>
+                {{ loadingServers ? 'Loading...' : 'Select server' }}
+              </option>
+              <option
+                *ngFor="let server of servers; trackBy: trackById"
+                [value]="server.id"
+              >
+                {{ server.name }}
+              </option>
+            </select>
+          </div>
+
+         
+          <div class="container_5-56">
+            <div class="primitive-label_5-57">
+              <span class="text-text_5-58"></span>
+            </div>
+            <button
+              class="button_5-59"
+              [disabled]="!isGetDetailsEnabled()"
+              (click)="getMdmDetails()"
+              [ngStyle]="{'opacity': !isGetDetailsEnabled() ? '0.5' : '1', 'cursor': !isGetDetailsEnabled() ? 'not-allowed' : 'pointer'}"
+            >
+              <div class="icon_5-60">
+                <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.67712 5.66668C11.9908 5.66668 14.6771 4.77125 14.6771 3.66668C14.6771 2.56211 11.9908 1.66668 8.67712 1.66668C5.36342 1.66668 2.67712 2.56211 2.67712 3.66668C2.67712 4.77125 5.36342 5.66668 8.67712 5.66668Z" stroke="#F3FAFF" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.67712 3.66668V13C2.67712 13.5304 3.30926 14.0392 4.43448 14.4142C5.5597 14.7893 7.08583 15 8.67712 15C10.2684 15 11.7945 14.7893 12.9198 14.4142C14.045 14.0392 14.6771 13.5304 14.6771 13V3.66668" stroke="#F3FAFF" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.67712 8.33334C2.67712 8.86378 3.30926 9.37248 4.43448 9.74756C5.5597 10.1226 7.08583 10.3333 8.67712 10.3333C10.2684 10.3333 11.7945 10.1226 12.9198 9.74756C14.045 9.37248 14.6771 8.86378 14.6771 8.33334" stroke="#F3FAFF" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="text-get-mdm-details_5-64">Get MDM Details</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div> -->
+
+
+
+<div class="dashboard-wrapper">
+  
+  <!-- 1. Header (L&T Blue Bar) -->
+  <header class="global-header">
+    <div class="header-content">
+      <div class="brand">Larsen & Toubro</div>
+      <div class="app-title">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div class="text">
+          <h1>Master Data Management</h1>
+          <p>Platform Synchronization System</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Main Content Area -->
+  <main class="content-area" [formGroup]="mdmForm">
+
+    <!-- Platform Label -->
+    <label class="section-label">Platform</label>
+
+    <!-- 3. Tabs Bar (Full Width) -->
+    <div class="tabs-bar">
+      <div class="tabs-list">
+        <button 
+          *ngFor="let sys of systems; trackBy: trackById"
+          class="tab-btn" 
+          [class.active]="activePrimitiveId === sys.id"
+          (click)="setActivePrimitive(sys.id)">
+          {{ sys.name }}
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. Selection Card -->
+    <div class="selection-card">
+      <div class="card-grid">
+        
+        <!-- Environment -->
+        <div class="input-group">
+          <label>Environment</label>
+          <div class="select-wrapper">
+            <select formControlName="environment" (change)="onEnvironmentChange()">
+              <option value="" disabled selected>Select environment</option>
+              <option *ngFor="let env of environments" [value]="env.id">{{ env.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Server -->
+        <div class="input-group wide">
+          <label>Server</label>
+          <div class="select-wrapper">
+            <select formControlName="server" (change)="onServerChange()">
+              <option value="" disabled selected>Select server</option>
+              <option *ngFor="let srv of servers" [value]="srv.id">{{ srv.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Button -->
+        <div class="button-group">
+          <button class="btn-primary" [disabled]="!isGetDetailsEnabled()" (click)="getMdmDetails()">
+            <span class="icon">🗄️</span> Get MDM Details
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+
+
+
+<!-- <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div [class]="router.url=='/mdm'?'mdm-system-prototype_5-4' : 'mdm-system-prototype_5-4-details'" [formGroup]="mdmForm">
+
+  <div class="app_5-5">
+    <div class="container_5-6">
+      <div class="container_5-7">
+        <div class="container_5-8">
+          <div class="container_5-9">
+            <div class="icon_5-10">
+              <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.6667 8C17.6372 8 21.6667 6.65685 21.6667 5C21.6667 3.34315 17.6372 2 12.6667 2C7.69612 2 3.66669 3.34315 3.66669 5C3.66669 6.65685 7.69612 8 12.6667 8Z" stroke="#0053B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.66669 5V19C3.66669 19.7956 4.6149 20.5587 6.30273 21.1213C7.99055 21.6839 10.2797 22 12.6667 22C15.0536 22 17.3428 21.6839 19.0306 21.1213C20.7185 20.5587 21.6667 19.7956 21.6667 19V5" stroke="#0053B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.66669 12C3.66669 12.7956 4.6149 13.5587 6.30273 14.1213C7.99055 14.6839 10.2797 15 12.6667 15C15.0536 15 17.3428 14.6839 19.0306 14.1213C20.7185 13.5587 21.6667 12.7956 21.6667 12" stroke="#0053B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="heading-1_5-14">
+            <span class="text-master-data-management-system_5-15">Master Data Management System</span>
+          </div>
+        </div>
+        <div class="paragraph_5-16">
+          <span class="text-manage-and-synchronize-master-data-across-multiple_5-17">Manage and synchronize master data across multiple platforms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="primitive-div_5-18">
+      <div class="tab-list_5-19">
+      
+        <div
+          class="primitive-button_5-20"
+          *ngFor="let system of systems; trackBy: trackById"
+          [ngClass]="{'active': activePrimitiveId === system.id}"
+          (click)="setActivePrimitive(system.id)"
+        >
+          <span [class]="'text-' + system.name.toLowerCase()">{{ system.name }}</span>
+        </div>
+      </div>
+
+      <div class="card_5-38">
+        <div class="app_5-39">
+
+         
+          <div class="container_5-40">
+            <div class="primitive-label_5-41">
+              <span class="text-environment_5-42">Environment</span>
+            </div>
+            <select
+              class="primitive-button_5-43"
+              formControlName="environment"
+              (change)="onEnvironmentChange()"
+            >
+              <option value="">Select environment</option>
+              <option
+                *ngFor="let env of environments; trackBy: trackById"
+                [value]="env.id"
+              >
+                {{ env.name }}
+              </option>
+            </select>
+          </div>
+
+       
+          <div class="container_5-48">
+            <div class="primitive-label_5-49">
+              <span class="text-server_5-50">Server</span>
+            </div>
+            <select
+              class="primitive-button_5-51"
+              formControlName="server"
+              [attr.disabled]="mdmForm.get('server')?.disabled ? true : null"
+              (change)="onServerChange()"
+            >
+              <option value="">Select server</option>
+              <option
+                *ngFor="let server of servers; trackBy: trackById"
+                [value]="server.id"
+              >
+                {{ server.name }}
+              </option>
+            </select>
+          </div>
+
+          <div class="container_5-56">
+            <div class="primitive-label_5-57">
+              <span class="text-text_5-58"></span>
+            </div>
+            <button
+              class="button_5-59"
+              [disabled]="!isGetDetailsEnabled()"
+              (click)="getMdmDetails()"
+            >
+              <div class="icon_5-60">
+                <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8.67712 5.66668C11.9908 5.66668 14.6771 4.77125 14.6771 3.66668C14.6771 2.56211 11.9908 1.66668 8.67712 1.66668C5.36342 1.66668 2.67712 2.56211 2.67712 3.66668C2.67712 4.77125 5.36342 5.66668 8.67712 5.66668Z" stroke="#F3FAFF" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.67712 3.66668V13C2.67712 13.5304 3.30926 14.0392 4.43448 14.4142C5.5597 14.7893 7.08583 15 8.67712 15C10.2684 15 11.7945 14.7893 12.9198 14.4142C14.045 14.0392 14.6771 13.5304 14.6771 13V3.66668" stroke="#F3FAFF" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.67712 8.33334C2.67712 8.86378 3.30926 9.37248 4.43448 9.74756C5.5597 10.1226 7.08583 10.3333 8.67712 10.3333C10.2684 10.3333 11.7945 10.1226 12.9198 9.74756C14.045 9.37248 14.6771 8.86378 14.6771 8.33334" stroke="#F3FAFF" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="text-get-mdm-details_5-64">Get MDM Details</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div> -->
+
+
+
+
+
+
+<!-- 
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div [class]="router.url=='/mdm'?'mdm-system-prototype_5-4' : 'mdm-system-prototype_5-4-details'"  [formGroup]="mdmForm" >
+  
+  <div class="app_5-5">
+    <div class="container_5-6">
+      <div class="container_5-7">
+        <div class="container_5-8">
+          <div class="container_5-9">
+            <div class="icon_5-10">
+              <svg
+                width="25"
+                height="24"
+                viewBox="0 0 25 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.6667 8C17.6372 8 21.6667 6.65685 21.6667 5C21.6667 3.34315 17.6372 2 12.6667 2C7.69612 2 3.66669 3.34315 3.66669 5C3.66669 6.65685 7.69612 8 12.6667 8Z"
+                  stroke="#0053B3"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3.66669 5V19C3.66669 19.7956 4.6149 20.5587 6.30273 21.1213C7.99055 21.6839 10.2797 22 12.6667 22C15.0536 22 17.3428 21.6839 19.0306 21.1213C20.7185 20.5587 21.6667 19.7956 21.6667 19V5"
+                  stroke="#0053B3"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3.66669 12C3.66669 12.7956 4.6149 13.5587 6.30273 14.1213C7.99055 14.6839 10.2797 15 12.6667 15C15.0536 15 17.3428 14.6839 19.0306 14.1213C20.7185 13.5587 21.6667 12.7956 21.6667 12"
+                  stroke="#0053B3"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="heading-1_5-14">
+            <span class="text-master-data-management-system_5-15"
+              >Master Data Management System</span
+            >
+          </div>
+        </div>
+        <div class="paragraph_5-16">
+          <span
+            class="text-manage-and-synchronize-master-data-across-multiple_5-17"
+            >Manage and synchronize master data across multiple platforms</span
+          >
+        </div>
+      </div>
+    </div>
+    <div class="primitive-div_5-18">
+      <div class="tab-list_5-19">
+ 
+  <div
+    class="primitive-button_5-20"
+    *ngFor="let system of systems"
+    [ngClass]="{'active': activePrimitive === system}"
+    (click)="setActivePrimitive(system)"
+  >
+    <span [class]="'text-' + system.toLowerCase()">{{ system }}</span>
+  </div>
+
+</div>
+
+      <div class="card_5-38">
+        <div class="app_5-39">
+          <div class="container_5-40">
+            <div class="primitive-label_5-41">
+              <span class="text-environment_5-42">Environment</span>
+            </div>
+       
+            <select
+              class="primitive-button_5-43"
+              formControlName="environment"
+              (change)="onEnvironmentChange()"
+            >
+              <option value="">Select environment</option>
+              <option *ngFor="let env of environments" [value]="env">
+                {{ env }}
+              </option>
+            </select>
+
+          </div>
+          <div class="container_5-48">
+            <div class="primitive-label_5-49">
+              <span class="text-server_5-50">Server</span>
+            </div>
+           
+            <select
+              class="primitive-button_5-51"
+              formControlName="server"
+              [disabled]="!selectedEnvironment"
+              (change)="onServerChange()"
+            >
+              <option value="">Select server</option>
+              <option *ngFor="let server of servers" [value]="server">{{ server }}</option>
+            </select>
+          </div>
+          <div class="container_5-56">
+            <div class="primitive-label_5-57">
+              <span class="text-text_5-58"></span>
+            </div>
+            <button
+              class="button_5-59"
+              [disabled]="!isGetDetailsEnabled()"
+              (click)="getMdmDetails()"
+            >
+              <div class="icon_5-60">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 17 17"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8.67712 5.66668C11.9908 5.66668 14.6771 4.77125 14.6771 3.66668C14.6771 2.56211 11.9908 1.66668 8.67712 1.66668C5.36342 1.66668 2.67712 2.56211 2.67712 3.66668C2.67712 4.77125 5.36342 5.66668 8.67712 5.66668Z"
+                    stroke="#F3FAFF"
+                    stroke-width="1.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2.67712 3.66668V13C2.67712 13.5304 3.30926 14.0392 4.43448 14.4142C5.5597 14.7893 7.08583 15 8.67712 15C10.2684 15 11.7945 14.7893 12.9198 14.4142C14.045 14.0392 14.6771 13.5304 14.6771 13V3.66668"
+                    stroke="#F3FAFF"
+                    stroke-width="1.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2.67712 8.33334C2.67712 8.86378 3.30926 9.37248 4.43448 9.74756C5.5597 10.1226 7.08583 10.3333 8.67712 10.3333C10.2684 10.3333 11.7945 10.1226 12.9198 9.74756C14.045 9.37248 14.6771 8.86378 14.6771 8.33334"
+                    stroke="#F3FAFF"
+                    stroke-width="1.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="text-get-mdm-details_5-64">Get MDM Details</span>
+            </button>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+
+
+

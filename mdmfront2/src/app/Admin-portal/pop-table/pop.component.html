@@ -1,0 +1,44 @@
+<div class="modal-header" style="background: var(--bg-header); color: white;">
+      <h5 class="modal-title">Records: <span style="color: #A7DFFF;">{{ schema }}.{{ tableName }}</span></h5>
+      <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="activeModal.dismiss()"></button>
+    </div>
+    <div class="modal-body" style="background: var(--bg-app); color: var(--text-primary); max-height: 60vh; overflow: auto;">
+      
+      <div *ngIf="loading" style="text-align: center; padding: 40px;">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2">Fetching records...</p>
+      </div>
+
+      <div *ngIf="errorMsg" class="alert alert-danger">
+        {{ errorMsg }}
+      </div>
+
+      <table class="table table-bordered table-striped table-hover" *ngIf="!loading && !errorMsg && data.length > 0" style="background: var(--bg-card); color: var(--text-primary);">
+        <thead style="position: sticky; top: 0; background: var(--bg-table-header); z-index: 10;">
+          <tr>
+            <th *ngFor="let col of columns" style="color: var(--text-secondary); font-size: 12px; text-transform: uppercase;">{{ col }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of data">
+            <td *ngFor="let col of columns" style="font-size: 13px;">{{ row[col] }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!loading && !errorMsg && data.length === 0" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+        <i>This table is currently empty.</i>
+      </div>
+
+    </div>
+    <!-- <div class="modal-footer" style="background: var(--bg-card); border-top: 1px solid var(--border-color);">
+      <button type="button" class="btn btn-secondary" (click)="activeModal.close()">Close</button>
+    </div> -->
+    <div class="modal-footer" style="background: var(--bg-card); border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+      <div style="color: var(--text-secondary); font-weight: 600; font-size: 14px;">
+        Total Records in Database: <span style="color: var(--brand-blue);">{{ totalCount }}</span>
+        <span *ngIf="role === 'USER'" style="font-size: 11px; margin-left: 10px;">(Showing Top 5)</span>
+      </div>
+      <button type="button" class="btn btn-secondary" (click)="activeModal.close()">Close</button>
+    </div>
+  

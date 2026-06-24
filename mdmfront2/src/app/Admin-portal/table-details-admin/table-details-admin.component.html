@@ -1,0 +1,624 @@
+<!-- <div class="table-details-container">
+  <div class="table-header">
+    <div class="stats">
+      <div class="stat-box">
+       <div class="stat-number">{{ totalMasterTables }}</div>
+        <div class="stat-label">Total Master Tables</div>
+      </div>
+      <div class="stat-info">
+        <div class="info-item">
+          <span class="label">Platform</span>
+          <span class="badge blue">{{ platformLabel }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Environment</span>
+          <span class="badge gray">{{ environmentLabel }}</span>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <div class="actions">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search tables..." />
+        <span class="icon">🔍</span>
+      </div>
+      <div class="buttons">
+        <button class="btn btn-outline-primary mb-2 me-2 btn light" (click)="openAdddatabase()">+ Add Database</button>
+        <button class="btn btn-outline-primary mb-2 me-2 btn light" (click)="openAddtable()">Add Table</button>
+        
+        
+      </div>
+      
+      <div>
+        <select class="btn light" [(ngModel)]="selectedSyncFilter">
+          <option value="all">All</option>
+          <option value="synced">Synced</option>
+          <option value="notSynced">Not Synced</option>
+        </select>
+      </div>
+
+    
+      <div >
+        <select class="btn light" [(ngModel)]="selectedApp">
+          <option value="all">Source Apps</option>
+          <option *ngFor="let app of sourceApps" [value]="app">
+            {{ app }}
+          </option>
+        </select>
+      </div>
+
+      
+      <div class="view-toggle">
+        <button class="btn" [class.active]="viewMode === 'grid'" (click)="setView('grid')">Grid View</button>
+        <button class="btn" [class.active]="viewMode === 'card'" (click)="setView('card')">Card View</button>
+      </div>
+    </div>
+  </div>
+    
+
+  
+  <div class="cards-wrapper" *ngIf="viewMode === 'card'">
+    <div class="cards-grid">
+      <div class="table-card" *ngFor="let row of filteredData">
+
+       
+        <div class="card-header">
+          <div class="table-title">{{ row.tableName }}</div>
+          <div class="table-subtitle">{{ row.data }}</div>
+        </div>
+
+       
+        <div class="card-row">
+          <span class="label">Database:</span>
+          <span class="value">{{ row.database }}</span>
+        </div>
+
+       
+        <div class="card-row">
+          <span class="label">Schema:</span>
+          <span class="value">{{ row.schema }}</span>
+        </div>
+
+       
+        <div class="card-row">
+          <span class="label">Last updated:</span>
+          <span class="value">{{ row.sourceLastUpdated }}</span>
+        </div>
+
+      
+        <div class="card-sync">
+          <div class="sync-label">Sync status ({{ currentPrimitive }})</div>
+
+          <div class="sync-pill"
+               [ngClass]="isSyncedForCurrent(row) ? 'synced' : 'not-synced'">
+            {{ isSyncedForCurrent(row) ? 'Synced' : 'Not Synced' }}
+          </div>
+
+          <div class="sync-date">
+            {{ row.timesync || 'Never synced' }}
+          </div>
+        </div>
+
+      
+        <div class="card-actions">
+          <button class="btn small light">{{ row.synced }}</button>
+          <button class="btn small light">View Table Definition</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="table-wrapper" *ngIf="viewMode === 'grid'">
+    <table>
+      <thead>
+        <tr>
+          <th>Database</th>
+          <th>Table Name</th>
+          <th>Description</th>
+          <th>Schema</th>
+          <th>Last Updated</th>
+          <th>Database Sync</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of filteredData" [ngStyle]="row.syncstatus === 'Not Synced' ? {'background':'#ffdada'} : {}">
+          <td>
+            <div class="db-name">
+              <span class="db-icon">🗄️</span>
+              <span>{{ row.database }}</span>
+            </div>
+          </td>
+          <td>{{ row.tableName }}</td>
+          <td class="desc">{{ row.data }}</td>
+          <td><span class="badge gray">{{ row.schema }}</span></td>
+          <td>{{ row.sourceLastUpdated }}</td>
+          <td>
+            <span class="badge blue">{{ row.syncstatus }}</span>
+            <p class="small-text">{{ row.timesync }}</p>
+            <button class="btn small light">{{ row.synced }}</button>
+          </td>
+          <td>
+            <button class="btn btn-outline-primary mb-2 me-2 btn primary" (click)="openPrimitiveDiv()">View Table</button>
+            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+   </div>
+
+
+
+<ng-template #content let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Modal title</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <p>One fine body&hellip;</p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.close('Close click')">Close</button>
+    </div>
+</ng-template>
+
+<ng-template #longContent let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title">Modal title</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+       
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.close('Close click')">Close</button>
+    </div>
+</ng-template>  
+
+
+<div class="table-details-container">
+  
+  <!-- HEADER SECTION  
+  <div class="table-header">
+    <div class="stats">
+      <div class="stat-box">
+       <div class="stat-number">{{ totalMasterTables }}</div>
+        <div class="stat-label">Total Master Tables</div>
+      </div>
+      <div class="stat-info">
+        <div class="info-item">
+          <span class="label">Platform</span>
+          <span class="badge blue">{{ platformLabel }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Environment</span>
+          <span class="badge gray">{{ environmentLabel }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS BAR  
+    <div class="actions">
+      <!-- Search  
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search tables..." />
+        <span class="icon">🔍</span>
+      </div>
+      
+      <!-- Action Buttons  
+      <div class="buttons">
+        <button class="btn btn-outline-primary mb-2 me-2 btn light" (click)="openAdminPanel()">⚙️ Admin Panel</button>
+        <!-- <button class="btn btn-outline-primary mb-2 me-2 btn light" (click)="openAdddatabase()">+ Add Database</button>
+        <button class="btn btn-outline-primary mb-2 me-2 btn light" (click)="openAddtable()">Add Table</button>  
+      </div>
+      
+      <!-- Sync Filter  
+      <div>
+        <select class="btn light" [(ngModel)]="selectedSyncFilter">
+          <option value="all">All Sync Status</option>
+          <option value="synced">Synced</option>
+          <option value="notSynced">Not Synced</option>
+        </select>
+      </div>
+
+      <!-- Source App Filter  
+      <div >
+        <select class="btn light" [(ngModel)]="selectedApp">
+          <option value="all">All Source Apps</option>
+          <option *ngFor="let app of sourceApps" [value]="app">
+            {{ app }}
+          </option>
+        </select>
+      </div>
+
+      <!-- View Toggle  
+      <div class="view-toggle">
+        <button class="btn" [class.active]="viewMode === 'grid'" (click)="setView('grid')">Grid View</button>
+        <button class="btn" [class.active]="viewMode === 'card'" (click)="setView('card')">Card View</button>
+      </div>
+    </div>
+  </div>
+    
+  <!-- LOADING INDICATOR  
+  <div *ngIf="loading" style="padding: 20px; text-align: center;">
+    Loading table details...
+  </div>
+  
+  <div *ngIf="loadError" style="padding: 20px; text-align: center; color: red;">
+    {{ loadError }}
+  </div>
+
+  <!-- CARD VIEW  
+  <div class="cards-wrapper" *ngIf="viewMode === 'card' && !loading">
+    <div class="cards-grid">
+      <div class="table-card" *ngFor="let row of filteredData">
+
+        <!-- Header: table name + description  
+        <div class="card-header">
+          <div class="table-title">{{ row.tableName }}</div>
+          <div class="table-subtitle">{{ row.sourceData }}</div>
+        </div>
+
+        <!-- Database name  
+        <div class="card-row">
+          <span class="label">Database:</span>
+          <span class="value">{{ row.database || 'N/A' }}</span>
+        </div>
+
+        <!-- Schema  
+        <div class="card-row">
+          <span class="label">Schema:</span>
+          <span class="value">{{ row.schema || 'N/A' }}</span>
+        </div>
+
+        <!-- Last updated  
+        <div class="card-row">
+          <span class="label">Source Updated:</span>
+          <span class="value">{{ row.sourceLastUpdated | date:'medium':'UTC'  }}</span>
+        </div>
+
+        <!-- Sync status block  
+        <div class="card-sync">
+          <div class="sync-label">Sync status ({{ currentPrimitive }})</div>
+
+          <div class="sync-pill"
+               [ngClass]="isSyncedForCurrent(row) ? 'synced' : 'not-synced'">
+            {{ isSyncedForCurrent(row) ? 'Synced' : 'Not Synced' }}
+          </div>
+
+          <div class="sync-date">
+            <!-- Using the direct Date object from API  
+            {{ row.MDMLastUpdated | date:'medium':'UTC'  }}
+          </div>
+        </div>
+
+        <!-- Actions  
+        <div class="card-actions">
+          <button class="btn small light">{{ row.synced }}</button>
+          <button class="btn small light" (click)="openPrimitiveDiv()">View Table Definition</button>
+          <!-- Optional: Add Edit Description button here too  
+          <button class="btn small light" (click)="openActionPopup(row)">Edit Remarks</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- GRID VIEW  
+  <div class="table-wrapper" *ngIf="viewMode === 'grid' && !loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Database</th>
+          <th>Table Name</th>
+          <th>Description / Remarks</th> <!-- Updated Header  
+          <th>Schema</th>
+          <th>Last Updated</th>
+          <th>Database Sync</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Using isRowNotSynced to highlight row if needed  
+        <tr *ngFor="let row of filteredData" [ngStyle]="isRowNotSynced(row) ? {'background':'#ffdada'} : {}">
+          
+          <!-- Database  
+          <td>
+            <div class="db-name">
+              <span class="db-icon">🗄️</span>
+              <span>{{ row.database || 'N/A' }}</span>
+            </div>
+          </td>
+          
+          <!-- Table Name  
+          <td style="font-weight: bold;">{{ row.tableName }}</td>
+          
+          <!-- Description Column (Updated with Floating Button)  
+          <td class="description-cell">
+            <div class="desc-wrapper">
+              
+              <!-- The Text  
+              <div class="desc-text" [title]="row.data">
+                {{ row.sourceData || 'No remarks added.' }}
+              </div>
+
+              <!-- The Floating Action Button  
+              <button class="action-btn-floating" 
+                      (click)="openActionPopup(row)" 
+                      title="Edit Table Remarks">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+              </button>
+
+            </div>
+          </td>
+
+          <!-- Schema  
+          <td><span class="badge gray">{{ row.schema || 'dbo' }}</span></td>
+          
+          <!-- Last Updated  
+          <td>{{ row.sourceLastUpdated | date:'medium':'UTC'  }}</td>
+          
+          <!-- Sync Status  
+          <td>
+            <span class="badge" [ngClass]="isSyncedForCurrent(row) ? 'blue' : 'gray'" style="margin-right: 5px;">
+                {{ isSyncedForCurrent(row) ? 'Synced' : 'Not Synced' }}
+            </span>
+            <div class="small-text">{{ row.MDMLastUpdated | date:'medium':'UTC'  }}</div>
+            <button class="btn small light" style="margin-top: 5px;">{{ row.synced }}</button>
+          </td>
+          
+          <!-- Actions  
+          <td>
+            <button class="btn btn-outline-primary mb-2 me-2 btn primary" (click)="openPrimitiveDiv()">View Table</button>
+          </td>
+        </tr>
+        
+        <tr *ngIf="filteredData.length === 0">
+          <td colspan="7" style="text-align: center; padding: 20px;">No tables found matching criteria.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>-->
+
+
+
+
+
+
+
+
+<div class="table-details-container">
+  
+  <!-- ========================================================= -->
+  <!-- 1. HEADER SECTION (Sticky Stats & Filters)                -->
+  <!-- ========================================================= -->
+  <div class="table-header">
+    
+    <!-- LEFT: Stats & Context Info -->
+    <div class="header-left">
+      <div class="stat-box">
+        <span class="stat-number">{{ totalMasterTables }}</span>
+        <span class="stat-label">Total Tables</span>
+      </div>
+
+      <div class="context-info">
+        <div class="info-item">
+          <span class="label">Platform</span>
+          <span class="badge blue">{{ platformLabel }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Environment</span>
+          <span class="badge gray">{{ environmentLabel }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Filters & Actions -->
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search tables..." />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <!-- Admin Actions -->
+      <button class="btn-outline" (click)="toggleConsole()" *ngIf="isAdmin">
+        <span class="icon">💻</span> Console
+      </button>
+      <button class="btn-outline" (click)="openAdminPanel()" *ngIf="isAdmin">
+        <span class="icon">⚙️</span> Admin Panel
+      </button>
+      
+      <!-- Filters -->
+      <div class="select-wrapper">
+        <select [(ngModel)]="selectedSyncFilter" class="btn-select">
+          <option value="all">All Sync Status</option>
+          <option value="synced">Synced</option>
+          <option value="notSynced">Not Synced</option>
+        </select>
+      </div>
+
+      <div class="select-wrapper">
+        <select [(ngModel)]="selectedApp" class="btn-select">
+          <option value="all">All Source Apps</option>
+          <option *ngFor="let app of sourceApps" [value]="app">{{ app }}</option>
+        </select>
+      </div>
+
+      <!-- View Toggles -->
+      <div class="view-toggles">
+        <button [class.active]="viewMode === 'grid'" (click)="setView('grid')">Grid</button>
+        <button [class.active]="viewMode === 'card'" (click)="setView('card')">Card</button>
+      </div>
+    </div>
+  </div>
+    
+  <!-- STATES -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading table details...</p>
+  </div>
+  <div *ngIf="loadError" class="error-state">
+    {{ loadError }}
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. GRID VIEW (Figma Style with Left Border Status)        -->
+  <!-- ========================================================= -->
+  <div class="table-scroll-area" *ngIf="viewMode === 'grid' && !loading">
+    <table class="enterprise-table">
+      <thead>
+        <tr>
+          <th style="width: 10%">Database</th>
+          <th style="width: 7%">Schema</th>
+          <th style="width: 15%">Table Name</th>
+          <th style="width: 15%">Description</th>
+          <th style="width: 10%">Remarks</th>
+          <th style="width: 10%">Last Updated</th>
+          <th style="width: 10%">MDM Sync</th>
+          <th style="width: 5%">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Dynamic row classes for Left Border Status -->
+        <tr *ngFor="let row of filteredData" 
+            class="data-row"
+            [ngClass]="isSyncedForCurrent(row) ? 'row-synced' : 'row-notsynced'">
+          
+          <!-- Database -->
+          <td>
+            <div class="cell-db">
+              <span class="icon text-muted">🗄️</span> 
+              <span class="truncate-text" [title]="row.database">{{ row.database || 'N/A' }}</span>
+            </div>
+          </td>
+
+          <!-- Schema -->
+          <td><span class="badge-schema">{{ row.schema }}</span></td>
+          
+          <!-- Table Name -->
+          <td class="fw-bold truncate-text" [title]="row.tableName">{{ row.tableName }}</td>
+          
+          <!-- Technical Description -->
+          <td>
+            <div class="desc-text text-muted" [title]="row.tableDescription">
+              {{ row.tableDescription || 'N/A' }}
+            </div>
+          </td>
+
+          <!-- Admin Remarks -->
+          <td class="description-cell">
+            <div class="desc-wrapper">
+              <div class="desc-text" [title]="row.remarks" [ngStyle]="{'color': row.remarks ? 'var(--text-primary)' : 'var(--text-secondary)'}">
+                {{ row.remarks || 'No remarks...' }}
+              </div>
+              <button class="edit-icon" (click)="openActionPopup(row)" title="Edit Remarks" *ngIf="isAdmin">✎</button>
+            </div>
+          </td>
+
+          <!-- Last Updated -->
+          <td class="cell-date">
+            <div class="date-main">{{ row.BatchDate | date:'MMM d, yyyy':'UTC' }}</div>
+            <div class="date-sub">{{ row.BatchDate | date:'h:mm a':'UTC' }}</div>
+          </td>
+
+          <!-- MDM Sync (Figma Style Compact) -->
+          <td>
+            <div class="sync-compact">
+              <div class="date-main" *ngIf="isValidDate(row.BatchDate)">
+                {{ row.BatchDate | date:'MMM d, yyyy':'UTC' }}
+                <div class="date-sub">{{ row.BatchDate | date:'h:mm a':'UTC' }}</div>
+              </div>
+              <div class="date-main text-danger" *ngIf="!isValidDate(row.BatchDate)">Never Synced</div>
+              
+              <!-- Clean Refresh Icon Button -->
+              <button class="btn-refresh-sync" (click)="syncOneTable(row)" title="Sync Now" *ngIf="isAdmin">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+
+          <!-- Actions -->
+          <td>
+            <button class="btn-view-table" (click)="openPrimitiveDiv(row)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              View
+            </button>
+          </td>
+
+        </tr>
+        
+        <tr *ngIf="filteredData.length === 0">
+          <td colspan="8" class="empty-state">No tables found matching criteria.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+ 
+  <!-- ========================================================= -->
+  <!-- 3. CARD VIEW                                              -->
+  <!-- ========================================================= -->
+  <div class="cards-wrapper" *ngIf="viewMode === 'card' && !loading">
+    <div class="cards-grid">
+      <div class="table-card" *ngFor="let row of filteredData" [ngClass]="isSyncedForCurrent(row) ? 'card-synced' : 'card-notsynced'">
+        <div class="card-header">
+          <div class="table-title">{{ row.tableName }}</div>
+          <div class="table-subtitle">{{ row.tableDescription }}</div>
+        </div>
+        <div class="card-row">
+          <span class="label">Database:</span><span class="value">{{ row.database }}</span>
+        </div>
+        <div class="card-row">
+          <span class="label">Schema:</span><span class="badge-schema">{{ row.schema }}</span>
+        </div>
+        <div class="card-row">
+          <span class="label">Updated:</span><span class="value">{{ row.BatchDate | date:'medium':'UTC' }}</span>
+        </div>
+        <div class="card-footer">
+          <div class="sync-status-badge" [ngClass]="isSyncedForCurrent(row) ? 'success' : 'danger'">
+            ● {{ isSyncedForCurrent(row) ? 'Synced' : 'Not Synced' }}
+          </div>
+          <div class="action-buttons">
+            <button class="btn-icon" (click)="syncOneTable(row)" title="Sync Now" *ngIf="isAdmin">🔄</button>
+            <button class="btn-icon" (click)="openActionPopup(row)" title="Edit Remarks" *ngIf="isAdmin">✎</button>
+            <button class="btn-view-table" (click)="openPrimitiveDiv(row)">View</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4. LIVE CONSOLE DRAWER                                    -->
+  <!-- ========================================================= -->
+  <div class="dev-console-drawer" [class.open]="isConsoleOpen">
+    <div class="console-header">
+      <div class="console-title"><span style="color: #4ADE80;">●</span> Node.js Backend Terminal</div>
+      <div class="console-actions">
+        <button (click)="clearConsole()">⊘ Clear</button>
+        <button (click)="toggleConsole()">▼ Close</button>
+      </div>
+    </div>
+    <div class="console-body" #terminalScroll>
+      <div *ngIf="terminalLogs.length === 0" style="color: #64748B; font-style: italic;">
+        Waiting for backend activity...
+      </div>
+      <div *ngFor="let log of terminalLogs" class="log-line">
+        <span class="log-time">[{{ log.time | date:'HH:mm:ss' }}]</span> 
+        <span *ngIf="log.type === 'info'" class="log-info">{{ log.message }}</span>
+        <span *ngIf="log.type === 'error'" class="log-error">{{ log.message }}</span>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,625 @@
+<div class="admin-panel-container">
+  
+  <!-- HEADER -->
+  <div class="panel-header">
+    <div class="title-section">
+      <div class="icon-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0053B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+      <div>
+        <h3>Admin Panel</h3>
+        <p>Manage systems, databases, and tables</p>
+      </div>
+    </div>
+    <button class="close-btn" (click)="close()">×</button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab" [class.active]="activeTab === 'system'" (click)="switchTab('system')">
+      <span class="icon">🖥️</span> System
+    </div>
+    <!-- <div class="tab" [class.active]="activeTab === 'database'" (click)="switchTab('database')">
+      <span class="icon">🗄️</span> Database
+    </div> -->
+     <!-- 🟢 NEW LOGS TAB -->
+  <div class="tab" [class.active]="activeTab === 'logs'" (click)="switchTab('logs')">
+    <span class="icon">📜</span> Logs
+  </div>
+    <div class="tab" [class.active]="activeTab === 'table'" (click)="switchTab('table')">
+      <span class="icon">▦</span> Table
+    </div>
+     <!-- ADD THIS NEW TAB HERE -->
+    <div class="tab" [class.active]="activeTab === 'porting'" (click)="switchTab('porting')">
+      <span class="icon">🚀</span> Porting
+    </div>
+    <div class="tab" [class.active]="activeTab === 'scheduler'" (click)="switchTab('scheduler')">
+  <span class="icon">⏱️</span> Scheduler
+</div>
+  <div class="tab" [class.active]="activeTab === 'add-column'" (click)="switchTab('add-column')">
+  <span class="icon">➕</span> Add Column
+  </div>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="panel-body">
+
+    <!-- TAB 1: SYSTEM -->
+    <div *ngIf="activeTab === 'system'" class="tab-content">
+      
+      <!-- Add Section -->
+      <div class="card add-card">
+        <h4>Add New System</h4>
+        <p class="sub-text">Create a new system configuration.</p>
+        
+        <form [formGroup]="systemForm" (ngSubmit)="createSystem()">
+          <div class="form-group">
+            <label>System Name</label>
+            <input type="text" formControlName="name" placeholder="e.g., ERPLN, IEMQS, ECOM" />
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Environment</label>
+              <select formControlName="environmentName">
+                <option [ngValue]="null" disabled>Select environment</option>
+                <option value="qa">QA</option>
+                <option value="dev">Development</option>
+                <option value="prod">Production</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Server Name</label>
+              <input type="text" formControlName="serverName" placeholder="e.g. VHZSQL2K16QA" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary full-width" [disabled]="systemForm.invalid || isLoading">
+            {{ isLoading ? 'Creating...' : '+ Create System' }}
+          </button>
+        </form>
+      </div>
+
+      <!-- List Section -->
+      <div class="card list-card">
+        <h4>Existing Systems</h4>
+        <p class="sub-text">Manage existing systems in the MDM</p>
+        
+        <div class="system-list">
+          <div class="system-item" *ngFor="let sys of systemsList">
+            <div class="sys-info">
+              <div class="sys-icon">🖥️</div>
+              <div>
+                <div class="sys-name">{{ sys.name }}</div>
+                <div class="sys-meta">ID: {{ sys.id }}</div>
+              </div>
+            </div>
+            <button class="delete-icon" (click)="deleteSystem(sys.id)" title="Delete System">🗑️</button>
+          </div>
+          <div class="empty-state" *ngIf="systemsList.length === 0">No systems found.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: DATABASE
+    <div *ngIf="activeTab === 'database'" class="tab-content">
+      <div class="card add-card">
+        <h4>Add New Database</h4>
+        <p class="sub-text">Create a new database in an existing system</p>
+
+        <form [formGroup]="dbForm" (ngSubmit)="createDatabase()">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>System</label>
+              <select formControlName="systemId" (change)="onSystemSelect(dbForm)">
+                <option [ngValue]="null">Select system</option>
+                <option *ngFor="let s of systemsList" [value]="s.id">{{ s.name }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Environment</label>
+              <select formControlName="environmentId" (change)="onEnvSelect(dbForm)">
+                <option [ngValue]="null">Select environment</option>
+                <option *ngFor="let e of environments" [value]="e.id">{{ e.name }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Server</label>
+            <select formControlName="serverId">
+              <option [ngValue]="null">Select server</option>
+              <option *ngFor="let s of servers" [value]="s.id">{{ s.name }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Database Name</label>
+            <input type="text" formControlName="databaseName" placeholder="e.g., ECOM_Master_DB" />
+          </div>
+
+          <button type="submit" class="btn-primary full-width" [disabled]="dbForm.invalid || isLoading">
+            {{ isLoading ? 'Creating...' : '+ Create Database' }}
+          </button>
+        </form>
+      </div>
+    </div> -->
+
+    <!-- 🟢 TAB: LOGS (Replacement Code) -->
+<div *ngIf="activeTab === 'logs'" class="logs-tab-content">
+  
+  <div class="logs-card-wrapper">
+    
+    <!-- 1. Header Section -->
+    <div class="logs-panel-header">
+      <div class="title-area">
+        <h4>Synchronization Logs</h4>
+        <p>Showing the latest 200 execution records from the central database.</p>
+      </div>
+      <button class="logs-refresh-btn" (click)="loadLogs()" [disabled]="isLoadingLogs">
+        <span *ngIf="!isLoadingLogs">⟳ Refresh</span>
+        <span *ngIf="isLoadingLogs">Loading...</span>
+      </button>
+    </div>
+
+    <!-- 2. Table Area -->
+    <div class="logs-table-container">
+      <table class="logs-data-table">
+        <thead>
+          <tr>
+            <th class="w-time">Time</th>
+            <th class="w-server">Target Server</th>
+            <th class="w-path">DB.Schema.Table</th>
+            <th class="w-message">Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of logsList">
+            <td class="cell-time">{{ log.LogTime | date:'MMM d, HH:mm:ss':'UTC' }}</td>
+            <td class="cell-server">
+              <span class="server-tag">{{ log.ServerName }}</span>
+            </td>
+            <td class="cell-path">
+              <span class="path-db">{{ log.DBName }}</span>.<span class="path-sch">{{ log.SchemaName }}</span>.<span class="path-tbl">{{ log.TableName }}</span>
+            </td>
+            <td class="cell-message">
+              <div class="msg-box" [ngClass]="{'is-error': log.Message?.toLowerCase().includes('failed')}">
+                {{ log.Message }}
+              </div>
+            </td>
+          </tr>
+
+          <!-- No Data State -->
+          <tr *ngIf="logsList.length === 0 && !isLoadingLogs">
+            <td colspan="4" class="empty-logs">No synchronization logs found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+    <!-- TAB 3: TABLE -->
+    <!-- TAB 3: TABLE -->
+<div *ngIf="activeTab === 'table'" class="tab-content">
+  <div class="card add-card">
+    <h4>Add New Table</h4>
+    <p class="sub-text">Create and sync a table from a Source Server to a Target Server.</p>
+
+    <form [formGroup]="tableForm" (ngSubmit)="createTable()">
+      
+      <!-- SECTION: TARGET (Where the SP executes) -->
+      <div style="background: var(--bg-app); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed var(--border-color);">
+        <label style="color: var(--primary-blue); font-weight: bold; margin-bottom: 10px; display: block;">📍 TARGET (Destination)</label>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>System</label>
+            <select formControlName="systemId" (change)="onSystemSelect(tableForm)">
+              <option [ngValue]="null">Select system</option>
+              <option *ngFor="let s of systemsList" [value]="s.id">{{ s.name }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Environment</label>
+            <select formControlName="environmentId" (change)="onEnvSelect(tableForm)">
+              <option [ngValue]="null">Select environment</option>
+              <option *ngFor="let e of environments" [value]="e.id">{{ e.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row mt-3">
+          <div class="form-group">
+            <label>Target Server</label>
+            <select formControlName="serverId" (change)="onServerSelectForAddColumn(tableForm)">
+              <option [ngValue]="null">Select server</option>
+              <option *ngFor="let s of servers" [value]="s.id">{{ s.name }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Target Database</label>
+            <select formControlName="targetDatabase">
+              <option [ngValue]="null">Select database</option>
+              <option *ngFor="let db of databases" [value]="db">{{ db }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: SOURCE (Where data comes from) -->
+      <div style="background: #fffbeb; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed #fcd34d;">
+        <label style="color: #b45309; font-weight: bold; margin-bottom: 10px; display: block;">🔗 SOURCE (Data Origin)</label>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Source Linked Server</label>
+            <select formControlName="sourceServerId">
+              <option [ngValue]="null">Select source server</option>
+              <!-- We use the full server list for the linked server selection -->
+              <option *ngFor="let s of portingServers" [value]="'[' + s.name + ']'">{{ s.name }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Source Database</label>
+            <input type="text" formControlName="sourceDatabase" placeholder="e.g., MISS_APP" class="form-control" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: TABLE DETAILS -->
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label>Table Name</label>
+          <input type="text" formControlName="tableName" placeholder="e.g., tbl_Products" />
+        </div>
+        <div class="form-group flex-1">
+          <label>Schema</label>
+          <input type="text" formControlName="schema" />
+        </div>
+      </div>
+
+      <div class="form-group mt-3">
+        <label>Description</label>
+        <textarea formControlName="description" placeholder="Enter table description" rows="2"></textarea>
+      </div>
+      <pre>Form Valid: {{ tableForm.valid | json }}</pre>
+      <pre>Form Values: {{ tableForm.value | json }}</pre>
+      <button type="submit" class="btn-primary full-width" [disabled]="tableForm.invalid || isLoading">
+        {{ isLoading ? 'Processing...' : '+ Create & Sync Table' }}
+      </button>
+    </form>
+  </div>
+</div>
+
+    <!-- Inside your tab content container -->
+<!-- <div *ngIf="activeTab === 'porting'" class="p-4">
+  <h4>Database Porting Tool (DACPAC)</h4>
+  <p class="text-muted">Migrate all structural changes (Columns, Data Types, Keys) between environments.</p>
+
+  <div class="row mt-4">
+    <div class="col-md-5">
+      <label>Source Environment</label>
+      <select [(ngModel)]="portSourceEnv" class="form-control">
+        <option value="dev">Development</option>
+        <option value="qa">QA / Staging</option>
+      </select>
+    </div>
+    
+    <div class="col-md-2 text-center pt-4">
+      <span style="font-size: 24px;">➔</span>
+    </div>
+
+    <div class="col-md-5">
+      <label>Target Environment</label>
+      <select [(ngModel)]="portTargetEnv" class="form-control">
+        <option value="qa">QA / Staging</option>
+        <option value="prod">Production</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-4 border-top pt-3">
+    <button class="btn btn-danger" (click)="runStructurePorting()" [disabled]="isPorting">
+      <span *ngIf="isPorting" class="spinner-border spinner-border-sm me-2"></span>
+      {{ isPorting ? 'Porting Structure...' : 'Start Structural Porting' }}
+    </button>
+  </div>
+</div> -->
+
+<div *ngIf="activeTab === 'porting'" class="p-4">
+  <h4>Enterprise Structural Porting</h4>
+  <p class="text-muted">Sync columns and data types safely without data loss.</p>
+
+  <div class="row mt-3">
+    <!-- Source Server Dropdown -->
+    <div class="col-md-5">
+      <label>Source Server (e.g. DEV)</label>
+      <select [(ngModel)]="portSourceServer" class="form-control">
+        <option value="" disabled>Select Source Server...</option>
+         <option *ngFor="let s of portingServers" [value]="s.name">{{ s.name }}</option>
+      </select>
+    </div>
+    
+    <div class="col-md-2 text-center pt-4">
+      <span style="font-size: 24px;">➔</span>
+    </div>
+
+    <!-- Target Server Dropdown -->
+    <div class="col-md-5">
+      <label>Target Server (e.g. QA)</label>
+      <select [(ngModel)]="portTargetServer" class="form-control">
+        <option value="" disabled>Select Target Server...</option>
+        <option *ngFor="let s of portingServers" [value]="s.name">{{ s.name }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-md-12 mb-3">
+      <label>Database Name</label>
+      <input type="text" [(ngModel)]="portDatabaseName" class="form-control" placeholder="e.g. MDM_Data" />
+    </div>
+  </div>
+
+  <!-- Toggle Single Table Mode -->
+  <div class="row mt-2 p-3 bg-light border rounded">
+    <div class="col-md-12 mb-2">
+      <label class="d-flex align-items-center">
+        <input type="checkbox" [(ngModel)]="isSingleTablePort" class="me-2">
+        <strong>Manual Single Table Mode</strong>
+      </label>
+    </div>
+    
+    <ng-container *ngIf="isSingleTablePort">
+      <div class="col-md-4">
+        <label>Schema</label>
+        <input type="text" [(ngModel)]="portSchemaName" class="form-control" placeholder="dbo" />
+      </div>
+      <div class="col-md-8">
+        <label>Table Name</label>
+        <input type="text" [(ngModel)]="portTableName" class="form-control" placeholder="e.g. ActivityMaster" />
+      </div>
+    </ng-container>
+  </div>
+
+  <div class="mt-4 border-top pt-3 text-end">
+    <button class="btn btn-danger" (click)='runStructurePorting()' [disabled]="isPorting || !portSourceServer || !portTargetServer">
+      <span *ngIf="isPorting" class="spinner-border spinner-border-sm me-2"></span>
+      {{ isPorting ? 'Processing...' : 'Execute Structural Porting' }}
+    </button>
+  </div>
+</div>
+
+<!-- TAB: SCHEDULER -->
+<div *ngIf="activeTab === 'scheduler'" class="tab-content">
+  
+  <div class="card add-card">
+    <h4><span style="color: var(--primary-blue);">Create New Sync Job</span></h4>
+    <p class="sub-text">Automate your Master and Missing Sync processes.</p>
+    
+    <form [formGroup]="jobForm" (ngSubmit)="createJob()">
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label>Job Name</label>
+          <input type="text" formControlName="jobName" placeholder="e.g., Nightly QA Sync" class="form-control"/>
+        </div>
+        <div class="form-group">
+          <label>Environment</label>
+          <select formControlName="environment" class="form-control">
+            <option value="qa">QA</option>
+            <option value="dev">Dev</option>
+            <option value="prod">Prod</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Cron Expression (Schedule)</label>
+          <select formControlName="cronExpression" class="form-control">
+            <option value="*/30 * * * *">Every 30 Minutes</option>
+            <option value="0 * * * *">Every 1 Hour</option>
+            <option value="0 0 * * *">Every Day at Midnight</option>
+            <option value="0 0 * * 0">Every Sunday at Midnight</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>&nbsp;</label>
+          <button type="submit" class="btn btn-primary" [disabled]="jobForm.invalid">Start Job</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card list-card mt-4">
+    <h4>Active Schedules</h4>
+    <table class="styled-table" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+      <thead style="background: var(--table-header-bg); text-align: left; font-size: 12px; color: var(--text-light);">
+        <tr>
+          <th style="padding: 10px;">Job Name</th>
+          <th>Env</th>
+          <th>Schedule</th>
+          <th>Last Run</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let job of jobsList" style="border-bottom: 1px solid var(--border-color); color: var(--text-main); font-size: 13px;">
+          <td style="padding: 12px;"><strong>{{ job.JobName }}</strong></td>
+          <td><span class="badge gray">{{ job.Environment | uppercase }}</span></td>
+          <td style="font-family: monospace;">{{ job.CronExpression }}</td>
+          <td class="text-muted">{{ job.LastRun ? (job.LastRun | date:'short':'UTC') : 'Never' }}</td>
+          <td>
+            <button class="btn small" [ngClass]="job.IsActive ? 'btn-success' : 'btn-secondary'" (click)="toggleJob(job)">
+              {{ job.IsActive ? 'Active' : 'Paused' }}
+            </button>
+          </td>
+          <td>
+            <button class="btn small text-danger" style="background: transparent; border: none;" (click)="deleteJob(job.JobID)">🗑️ Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 🟢 TAB: ADD COLUMN -->
+<div *ngIf="activeTab === 'add-column'" class="tab-content">
+  <div class="card add-card">
+    <h4>Add Column to Existing Table</h4>
+    <p class="sub-text">Modify table schema by adding a new column.</p>
+
+    <form [formGroup]="addColumnForm" (ngSubmit)="submitAddColumn()">
+      
+      <!-- Context Selection -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>System</label>
+          <select formControlName="systemId" (change)="onSystemSelect(addColumnForm)">
+            <option [ngValue]="null">Select system</option>
+            <option *ngFor="let s of systemsList" [value]="s.id">{{ s.name }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Environment</label>
+          <select formControlName="environmentId" (change)="onEnvSelect(addColumnForm)">
+            <option [ngValue]="null">Select environment</option>
+            <option *ngFor="let e of environments" [value]="e.id">{{ e.name }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row mt-3">
+        <div class="form-group">
+          <label>Server</label>
+          <select formControlName="serverId" (change)="onServerSelectForAddColumn(addColumnForm)">
+            <option [ngValue]="null">Select server</option>
+            <option *ngFor="let s of servers" [value]="s.id">{{ s.name }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Database</label>
+          <select formControlName="database" (change)="onDatabaseSelectForAddColumn(addColumnForm)">
+            <option [ngValue]="null">{{ isFetchingDropdowns ? 'Loading...' : 'Select database' }}</option>
+            <option *ngFor="let db of databases" [value]="db">{{ db }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- <div class="form-row mt-3">
+        <div class="form-group flex-2">
+          <label>Table Name *</label>
+          
+          
+          <input 
+            type="text" 
+            formControlName="tableName" 
+            list="tableOptions" 
+            placeholder="Type to search or select a table..." 
+            autocomplete="off"
+          />
+          
+          <datalist id="tableOptions">
+            <option *ngFor="let t of tablesList" [value]="t.tableName">
+              {{ t.schemaName }}.{{ t.tableName }}
+            </option>
+          </datalist>
+          
+          <small *ngIf="isFetchingDropdowns" style="color: var(--brand-blue);">Loading tables...</small>
+        </div>
+      </div> -->
+
+      <div class="form-row mt-3">
+        <div class="form-group flex-2">
+          <label>Table Name *</label>
+          
+          <!-- 🟢 Flex container for Input + Pagination -->
+          <div style="display: flex; gap: 10px; align-items: center;">
+            
+            <input 
+              type="text" 
+              formControlName="tableName" 
+              list="tableOptionsList" 
+              placeholder="Type to search tables..." 
+              autocomplete="off"
+              (keyup)="onTableSearch($event)"
+              (change)="onTableChange($event)"
+              class="form-control"
+              style="flex: 1;"
+            />
+            
+            <!-- 🟢 Pagination Buttons -->
+            <div class="pagination-controls" *ngIf="tableTotalPages > 0" style="display: flex; gap: 6px; align-items: center;">
+              <button type="button" class="btn-page" (click)="prevTablePage()" [disabled]="tablePage === 1">◀</button>
+              <span style="font-size: 11px; color: var(--text-light); white-space: nowrap;">
+                Page {{ tablePage }} of {{ tableTotalPages }}
+              </span>
+              <button type="button" class="btn-page" (click)="nextTablePage()" [disabled]="tablePage === tableTotalPages">▶</button>
+            </div>
+
+          </div>
+          
+          <datalist id="tableOptionsList">
+            <option *ngFor="let t of tablesList" [value]="t.tableName">
+              {{ t.schemaName }}.{{ t.tableName }}
+            </option>
+          </datalist>
+          
+          <small *ngIf="isFetchingDropdowns" style="color: var(--brand-blue); margin-top: 4px;">Loading tables...</small>
+        </div>
+      </div>
+
+      <hr style="border-color: var(--border-color); margin: 20px 0;">
+
+      <!-- Column Definition -->
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label>Column Name *</label>
+          <input type="text" formControlName="columnName" placeholder="e.g., CreatedDate" />
+        </div>
+        <div class="form-group">
+          <label>Data Type *</label>
+          <select formControlName="dataType">
+            <option *ngFor="let t of dataTypes" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Length</label>
+          <input type="text" formControlName="length" placeholder="e.g., 50 or MAX" />
+        </div>
+      </div>
+
+      <div class="form-row mt-3">
+        <div class="form-group flex-2">
+          <label>Default Value (Optional)</label>
+          <input type="text" formControlName="defaultValue" placeholder="e.g., 'Active' or GETDATE() or 0" />
+          <small style="color: var(--text-light); font-size: 11px;">Note: Wrap strings in single quotes.</small>
+        </div>
+        
+        <div class="form-group" style="flex-direction: row; align-items: center; gap: 15px; padding-top: 25px;">
+          <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+            <input type="checkbox" formControlName="isNullable" style="width: auto;" /> Allow NULL
+          </label>
+          <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+            <input type="checkbox" formControlName="isPk" style="width: auto;" /> Primary Key
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions mt-4">
+        <button type="submit" class="btn-primary full-width" [disabled]="addColumnForm.invalid || isLoading">
+          {{ isLoading ? 'Adding Column...' : '+ Add Column' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+  </div>
+</div>

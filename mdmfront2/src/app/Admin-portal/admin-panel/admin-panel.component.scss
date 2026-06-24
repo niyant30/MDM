@@ -1,0 +1,330 @@
+$primary: #0053B3;
+$bg-color: #f8faff;
+$border-color: #e0e6ed;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+
+.admin-panel-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 85vh; /* Fit in modal */
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- HEADER --- */
+.panel-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  
+  .title-section {
+    display: flex;
+    gap: 12px;
+    
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      background: #eff6ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h3 { margin: 0; font-size: 18px; font-weight: 600; color: $text-dark; }
+    p { margin: 2px 0 0; font-size: 13px; color: $text-light; }
+  }
+
+  .close-btn {
+    background: none; border: none; font-size: 24px; color: #999; cursor: pointer;
+    &:hover { color: #333; }
+  }
+}
+
+/* --- TABS --- */
+.tabs {
+  display: flex;
+  padding: 0 20px;
+  background: #f1f5f9;
+  margin: 0 20px;
+  border-radius: 8px;
+  gap: 5px;
+  padding: 4px;
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-light;
+    cursor: pointer;
+    transition: all 0.2s;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    &:hover { background: rgba(255,255,255,0.5); }
+    
+    &.active {
+      background: white;
+      color: $text-dark;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      font-weight: 600;
+    }
+  }
+}
+
+/* --- BODY --- */
+.panel-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.card {
+  background: white;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+
+  h4 { margin: 0 0 5px 0; font-size: 15px; color: $text-dark; }
+  .sub-text { margin: 0 0 20px 0; font-size: 13px; color: $text-light; }
+}
+
+/* --- FORMS --- */
+.form-group {
+  margin-bottom: 15px;
+  
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #f9fafb;
+    
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(0, 83, 179, 0.1);
+    }
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  .form-group { flex: 1; }
+  .flex-2 { flex: 2; }
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+  background: $primary;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  
+  &.full-width { width: 100%; }
+  &:disabled { opacity: 0.7; cursor: not-allowed; }
+  &:hover:not(:disabled) { background: darken($primary, 5%); }
+}
+
+/* --- LIST ITEMS --- */
+.system-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: white;
+
+  .sys-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+    .sys-icon {
+      width: 32px; height: 32px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    
+    .sys-name { font-weight: 600; font-size: 14px; }
+    .sys-meta { font-size: 12px; color: $text-light; }
+  }
+
+  .delete-icon {
+    background: none; border: none; cursor: pointer; opacity: 0.6;
+    &:hover { opacity: 1; transform: scale(1.1); }
+  }
+}
+
+/* =======================================================
+   LOGS TAB - PROFESSIONAL REFIX
+   ======================================================= */
+
+.logs-tab-content {
+  padding: 10px;
+  width: 100%;
+  display: block; // Ensures it doesn't inherit flex-row from parent
+}
+
+.logs-card-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.logs-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+
+  h4 { margin: 0; color: var(--primary-blue); font-size: 18px; font-weight: 700; }
+  p { margin: 4px 0 0; color: var(--text-secondary); font-size: 13px; }
+
+  .logs-refresh-btn {
+    background: white;
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    &:hover { background: var(--bg-row-hover); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+}
+
+.logs-table-container {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: auto;
+  max-height: 500px;
+  background: var(--bg-card);
+
+  /* Scrollbar */
+  &::-webkit-scrollbar { width: 6px; height: 6px; }
+  &::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+}
+
+.logs-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; // 🔴 This prevents the "squashing" in your image
+
+  /* Defined Column Widths */
+  .w-time { width: 130px; }
+  .w-server { width: 200px; }
+  .w-path { width: 250px; }
+  .w-message { width: auto; }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    width: auto;
+    background: var(--bg-table-header);
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  tbody td {
+    padding: 12px 15px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    vertical-align: top;
+    word-break: break-word; // 🟢 Allows message to wrap instead of overflow
+  }
+
+  tr:hover { background-color: var(--bg-row-hover); }
+
+  /* Cell Component Styles */
+  .cell-time { color: var(--text-secondary); font-family: monospace; }
+  
+  .server-tag {
+    background: var(--bg-tab-track);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .path-db { font-weight: 700; color: var(--primary-blue); }
+  .path-sch { color: var(--text-secondary); }
+  .path-tbl { font-weight: 600; }
+
+  .msg-box {
+    line-height: 1.4;
+    &.is-error { color: var(--danger-text); font-weight: 500; }
+  }
+
+  .empty-logs {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+
+  /* --- Pagination Buttons for Dropdowns --- */
+.btn-page {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background: var(--brand-blue);
+    color: #ffffff;
+    border-color: var(--brand-blue);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+}
